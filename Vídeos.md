@@ -1,22 +1,19 @@
 # Vídeos
 
-```bash
+```sh
 tidal-dl dl https://tidal.com/browse/video/123456 --video-quality high
 ```
 
-## Como funciona
+## Funcionamento e requisitos
 
-- **Qualidade:** `--video-quality low`, `medium` ou `high` escolhe a variante do HLS.
-- **Criptografia:** quando o CDN usa AES-128, o programa decripta os segmentos com a chave que o próprio manifesto entrega. É o mecanismo padrão do formato HLS, não um DRM como Widevine ou FairPlay. Para isso instale o extra `video` (`cryptography`).
-- **Remux:** com `ffmpeg` o resultado vira `.mp4`. Sem `ffmpeg` fica um `.ts` e o terminal avisa claramente.
-- **Identificação:** o MP4 recebe título, artista, álbum, data, capa e `TIDALVIDEOID`. No caso inevitável de MPEG-TS, as mesmas informações ficam num JSON ao lado do vídeo.
-- **Pastas:** vídeos ficam em `TIDAL Vídeos/Albums/...`, fora da árvore de músicas e por padrão ao lado de `TidalDownloads`. Mude com `video_directory` ou `--video-directory`. O ID do Tidal entra no nome do arquivo para evitar colisões.
-- **Álbuns com vídeos:** o cabeçalho mostra a divisão por CD e a numeração dos clipes, e eles aparecem com `[VIDEO]` na árvore.
+O comando `dl` reconhece links de videoclipe Tidal, baixa segmentos HLS e junta a saída. `--video-quality` aceita `low`, `medium` ou `high` (padrão: high). Vídeo é funcionalidade implementada, mas a validação de rede usa manifestos HLS sintéticos; não foi confirmada contra o CDN real do Tidal. Disponibilidade de clipe depende do catálogo e do serviço.
 
-## Observação
+Se o CDN entrega HLS AES-128, o modo necessita extra opcional `video` (`cryptography`) para descriptografar segmentos com a chave entregue pelo manifesto. Isso é suporte ao ciframento HLS; DRM Widevine/FairPlay não é implementado. Se `ffmpeg` está instalado, junta segmentos em `.mp4`; sem ele, conserva `.ts` e informa ao usuário. O `.ts` recebe metadados/capa em JSON adjacente, enquanto MP4 pode conter tags. Ver [[Instalação]].
 
-O download de vídeo foi implementado e testado com manifestos HLS sintéticos (inclusive criptografados), mas nunca contra o CDN real do Tidal. Se algo não bater, abra uma [issue](https://github.com/kaduvercosa/tidal-dl-ultra/issues).
+Vídeos são gravados numa árvore separada, por padrão em `TIDAL Vídeos` ao lado da pasta de áudio. `video_directory` ou `--video-directory` mudam o destino. Em config antiga, padrão `TidalVideos` migra para `TIDAL Vídeos`; destino personalizado é preservado. O ID Tidal é incluído no nome para reduzir colisões. Vídeos dentro de álbuns aparecem identificados como `[VIDEO]` no resumo.
 
-## Áudio protegido
+Vídeos musicais HLS não são downloads de clipes YouTube ou conteúdo protegido. Não há suporte documentado a playlists de vídeos em massa fora do processamento de links Tidal pelo `dl`.
 
-Para áudio, o programa só aceita streams **sem criptografia**. Se o Tidal devolver um stream protegido, ele tenta a qualidade abaixo. Não existe descriptografia de áudio no projeto.
+## Diagnóstico
+
+Se `cryptography` não estiver instalada, vídeos com AES-128 não podem ser processados. Instale `pip install 'tidal-dl-ultra[video]'`. Sem FFmpeg o resultado `.ts` é esperado, não falha; instale FFmpeg se precisar de MP4. Áudio via DASH é outro fluxo, não requer o extra `video`. Consulte [[Download e qualidade]] e [[Limitações e suporte]].

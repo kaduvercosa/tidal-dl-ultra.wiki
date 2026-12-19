@@ -1,38 +1,43 @@
 # Letras
 
-A letra do Tidal é o **primeiro provedor** da cascata do [ultra-core](https://github.com/kaduvercosa/ultra-core), a mesma do qobuz-dl-ultra: LrcRed, BetterLyrics, BiniLyrics, Musixmatch, Unison, LyricsPlus, SimpMusic, LRCLIB, KuGou e Megalobiz, com tradução bilíngue opcional. Sem letra sincronizada em nenhuma fonte, a letra plana continua sendo gravada.
+A letra do Tidal é a primeira fonte da cascata de [ultra-core](https://github.com/kaduvercosa/ultra-core). Se o Tidal não fornecer letra sincronizada, pode consultar LrcRed, BetterLyrics, BiniLyrics, Musixmatch, Unison, LyricsPlus, SimpMusic, LRCLIB, KuGou e Megalobiz, conforme provedores e disponibilidade. Sem letra sincronizada em nenhuma fonte, pode ser gravada letra plana, a menos que `only_synced_lyrics` esteja habilitada.
 
-## Onde ficam
+## Onde são gravadas
 
-- Embutidas nas tags, com `LYRICS_SOURCE`, `LYRICS_LANG` e `LYRICS_BILINGUAL`.
-- Em arquivo `.lrc` (quando sincronizada), com cabeçalho `[by:]`/`[la:]` e marcas normalizadas.
-- O `COMMENT` registra fonte, sincronia, idioma e se é bilíngue.
+- Embutida nas tags de áudio, com `LYRICS_SOURCE`, `LYRICS_LANG` e `LYRICS_BILINGUAL`.
+- Em `.lrc` quando há letra sincronizada e `save_lrc` está ligado; cabeçalho inclui `[by:]`/`[la:]` e tempos normalizados.
+- `COMMENT` registra origem, sincronia, idioma e bilinguismo.
 
-## Controles
+O formato sincronizado é por linha. `--lyrics-word-sync` pede LRC estendido por palavra **quando a fonte oferece**; muitos players ignoram esse formato. Letras e marcas podem variar conforme fonte externa.
 
-| Opção | Efeito |
+## Controles de download
+
+| Flag/configuração | Efeito |
 |---|---|
-| `--no-lyrics` | não busca letras |
-| `--no-lyrics-fallback` (`lyrics_fallback = false`) | usa só a letra do próprio Tidal |
-| `--provedor tidal,lrclib` | escolhe os provedores (pode repetir; `qobuz` é apelido de `tidal`) |
-| `--lyrics-word-sync` | sincronia por palavra, quando a fonte oferece |
-| `--no-lrc-files` / `--no-embed-lyrics` | só embutida, ou só `.lrc` |
-| `only_synced_lyrics` | descarta letra plana |
-| `lyrics_translation_lang` | idioma da tradução |
+| `--no-lyrics` / `lyrics=false` | não busca letra |
+| `--no-lyrics-fallback` / `lyrics_fallback=false` | desliga cascata externa; mantém consulta Tidal |
+| `--lyrics-provider tidal,lrclib` / `lyrics_providers` | limita fontes elegíveis; a ordem da cascata não muda |
+| `--only-synced-lyrics` / `only_synced_lyrics=true` | descarta letra plana |
+| `--no-lrc-files` / `save_lrc=false` | não cria LRC externo |
+| `--no-embed-lyrics` / `embed_lyrics=false` | não embute no áudio; pode manter `.lrc` |
+| `--lyrics-word-sync` / `lyrics_word_sync=true` | LRC por palavra quando disponível |
+| `lyrics_translation_lang` | solicita idioma de tradução, sujeito às capacidades da fonte |
 
-## Letras em arquivos que você já tem
+A letra sincronizada é priorizada para tags quando disponível; letra plana continua alternativa se não houver versão sincronizada, exceto em `only_synced_lyrics`. A tradução bilíngue é opcional e depende da cascata/provedor externo. Para outros controles, veja [[Comandos]] e [[Configuração]].
 
-```bash
-tidal-dl lyrics ~/Music                  # completa letras em FLAC, M4A e MP3
-tidal-dl lyrics ~/Music --dry-run        # simula
-tidal-dl lyrics ~/Music --force          # substitui letras existentes
-tidal-dl lyrics ~/Music --refazer-pausas # refaz só as pausas ♪ ♪ ♪ das letras do Tidal
-tidal-dl lyrics --undo                   # desfaz (letra embutida e .lrc); --undo-list lista
-tidal-dl watch ~/Music                   # injeta letras em arquivos novos que aparecerem
+## Atualizar arquivos existentes
+
+```sh
+tidal-dl lyrics ~/Music --dry-run
+tidal-dl lyrics ~/Music
+tidal-dl lyrics ~/Music --force
+tidal-dl lyrics ~/Music --refazer-pausas
+tidal-dl lyrics --undo-list
+tidal-dl lyrics --undo
 ```
 
-Ordem de busca: primeiro a letra do próprio Tidal (pelo `TIDALTRACKID` gravado, com login), depois a cascata do ultra-core respeitando `lyrics_providers` e a tradução. Sem login, roda só a cascata. O comando aceita `--max-workers N` (máximo efetivo 3), `--resume`/`--incremental` e `--proxy`.
+`lyrics` percorre FLAC, M4A e MP3 e pode gravar tags e `.lrc`; `--dry-run` prévia, `--force` substitui letras existentes, `--undo` reverte mudanças registradas e `--undo-list` lista journals. `--resume`/`--incremental` e `--max-workers` controlam lote. Alterações em arquivos existentes são escritas no próprio áudio; faça backup se necessário. Ordem de busca: com login e `TIDALTRACKID`, tenta letra Tidal; depois consulta a cascata. Sem login, somente a cascata externa pode funcionar.
 
-## Pausas instrumentais
+## Monitorar pasta
 
-Trechos instrumentais longos ganham uma linha `♪ ♪ ♪`, com a mesma regra do qobuz-dl-ultra: marcador explícito na letra e silêncio de 3 segundos ou mais.
+`tidal-dl watch [PASTA]` observa por polling e tenta acrescentar letras a arquivos novos. Roda em primeiro plano até parar com Ctrl+C; não instala serviço. No a-Shell não requer dependência extra. A regra de pausas instrumentais (`♪ ♪ ♪`) exige marcador explícito e silêncio de pelo menos 3 s. Veja [[iOS e a-Shell]] e [[Biblioteca]].

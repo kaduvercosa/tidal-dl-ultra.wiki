@@ -1,62 +1,53 @@
 # Biblioteca
 
-O programa mantém um **catálogo local** (`library.db`, ao lado do `config.ini`) para responder: o que tenho na conta e o que tenho no disco? O catálogo, o banco de duplicatas, a sentinela e os nomes de pasta são os mesmos do [qobuz-dl-ultra](https://github.com/kaduvercosa/qobuz-dl-ultra), então uma biblioteca mista funciona nos dois programas.
+O catálogo local (`library.db`, ao lado do `config.ini`) relaciona o que há na conta e no disco. O catálogo, banco de deduplicação, sentinelas e formatos de nomes são compartilhados com [qobuz-dl-ultra](https://github.com/kaduvercosa/qobuz-dl-ultra), permitindo uma biblioteca local mista. Consulte [[Sincronização e backups]] para a diferença entre catálogo, conta e arquivos.
 
 ## Retomada inteligente
 
-- Durante o download a pasta fica `[IN PROGRESS]`. Se algo falha, vira `[INCOMPLETE]` e a próxima execução baixa só o que faltou.
-- Cada faixa que não baixou deixa um marcador `<nº>. <título> [INDISPONÍVEL].missing.txt`, que some quando ela baixa numa nova tentativa.
-- A sentinela `.streamrip.json` de cada álbum registra o que faltou e por quê. Arquivos temporários usam `~tmp_`.
-- `tidal-dl retry [PASTA]` repete só as faixas pendentes, na mesma pasta. Faixa que segue indisponível não conta como falha. Álbum baixado com `--no-sentinel` não tem pendência registrada.
-- O banco `tidal_dl.db` evita baixar de novo o que você já tem. `tidal-dl -p` apaga esse banco (não mexe nos arquivos).
+- Durante download, a pasta recebe `[IN PROGRESS]`; se restarem faixas, é marcada `[INCOMPLETE]`. Repetir o download ou `tidal-dl retry [PASTA]` busca apenas pendências registradas.
+- Uma faixa que não baixa pode deixar marcador `.missing.txt`; a sentinela `.streamrip.json` guarda estado e motivos. Temporários podem usar prefixo `~tmp_`.
+- Faixas ainda indisponíveis não são tratadas como falha recuperável pelo retry. `--no-sentinel` impede registrar estado e, portanto, retomar essas pendências.
+- `tidal_dl.db` deduplica downloads; `tidal-dl -p` apaga apenas esse banco, não os arquivos de áudio. Não use o banco como substituto de uma cópia da mídia.
 
 ## Catálogo, scan e favoritos
 
-```bash
-tidal-dl sync-favorites                    # diff (novos e removidos) e atualiza o catálogo
-tidal-dl sync-favorites --download-new     # baixa o que foi favoritado desde a última vez
+```sh
+tidal-dl sync-favorites                    # atualiza favoritos no catálogo e mostra diff
+tidal-dl sync-favorites --download-new     # baixa favoritos recentes
 tidal-dl sync-favorites --download-missing --limit 20 -y
-tidal-dl scan "/musica"                    # casa pastas do disco com o catálogo (offline)
-tidal-dl library                           # status; também: missing, history, reconcile, review, reset-stuck
-tidal-dl doctor                            # diagnóstico, somente leitura
+tidal-dl scan ~/Music                     # relaciona pastas ao catálogo; offline
+tidal-dl library                           # status e subcomandos de biblioteca
+tidal-dl doctor                            # diagnóstico somente leitura
 ```
 
-Em biblioteca grande: `sync-favorites` (sem baixar), depois `scan`, e só então `--download-missing`.
+Para coleção grande: `sync-favorites` sem baixar, depois `scan`, e só então `--download-missing`. O `scan` cruza `TIDALALBUMID`, UPC, nome e correspondência aproximada; só associa sozinho quando o resultado é único e a contagem de faixas bate. Ambiguidade vai para revisão. Pastas `[INCOMPLETE]` não viram completas; multi-disco conta como um álbum. `library reconcile` lê o estado das pastas/sentinelas; `--fix` altera o catálogo para refletir pastas ausentes. `library history` lista sincronizações; `missing` e `review` ajudam a auditar; `reset-stuck` libera itens presos.
 
-O `scan` decide por: tag `TIDALALBUMID`, UPC, nome exato e correspondência aproximada. Só marca sozinho quando o resultado é único e a contagem de faixas bate; dúvida vai para revisão manual. Pastas `[INCOMPLETE]` nunca viram "completas" e multi-disco conta como um álbum. Sentinelas do Qobuz entram no mesmo catálogo por `library reconcile`.
+`sync-db [PASTA]` varre tags para restaurar IDs Tidal ausentes no banco de downloads; quando não há ID, pode consultar por ISRC e requer login. `artists` sincroniza artistas favoritados e discografias (álbuns, EPs e singles) no catálogo e mostra lançamentos pendentes. Não cria playlist de controle na conta, que a API usada não permite.
 
-`library review [DIR]` faz uma revisão local de tags, capas, letras e limpeza, sem API e sem alterar nada (`--json`, `--report` para HTML/CSV, `--duplicates`, `--catalog`).
+## Revisão, organização e duplicatas
 
-## Organização
+`library review [DIR]` analisa tags, capa, letras, limpeza e catálogo local, sem API e sem alterar arquivos por padrão; opções incluem `--json`, `--report`, `--duplicates` e `--catalog`.
 
-| Comando | O que faz |
+| Comando | Ação e segurança |
 |---|---|
-| `duplicates [PASTA]` | lista faixas repetidas (`--por-isrc`, `--versoes`, `--historico`). `--mover` leva as sobras para `_duplicatas` e `--desfazer` reverte. **Nunca apaga.** |
-| `cleanup [PASTA]` | temporários abandonados e pastas vazias. Simula por padrão; `--apagar` executa |
-| `organize [PASTA]` | reaplica os formatos de nome, sem rede, sem sobrescrever destinos, com `--dry-run` e `--undo` |
-| `inspect [ARQ_OU_PASTA]` | `--resumo`, `--auditar`, `--completo`, `--comparar`, `--abrir`, `--json` |
-| `sync-db [PASTA]` | restaura no banco os IDs das faixas que já estão na pasta |
-| `--find-duplicates [PASTA]` | duplicatas por fingerprint de áudio (extra `duplicates` e `fpcalc`) |
+| `duplicates [PASTA]` | Lista por ISRC/histórico/versões; `--mover` move excedentes para `_duplicatas/`, nunca apaga; `--desfazer` reverte a operação registrada. |
+| `--find-duplicates [PASTA]` | Opção global: tenta agrupar por fingerprint Chromaprint/AcoustID. Precisa do extra `duplicates` e do executável externo `fpcalc`; sem isso usa outros critérios. |
+| `cleanup [PASTA]` | Procura temporários abandonados e pastas vazias; simula por padrão. `--apagar` aplica exclusões. |
+| `organize [PASTA]` | Reaplica `folder_format`/`track_format` sem rede e sem sobrescrever destinos. `--dry-run` simula; `--undo` reverte movimentos registrados. Não substitui backup dos arquivos. |
+| `inspect [ARQ_OU_PASTA]` | `--resumo`, `--auditar`, `--completo`, `--comparar`, `--abrir`, `--json`; parte espectral requer `numpy`, verificação integral usa FFmpeg. |
+| `stats` | Estatísticas locais; `--artistas` e `--json`. |
+
+Antes de mover ou apagar arquivos em lote, revise a prévia e faça uma cópia independente. Operações `--undo` guardam journal, não mídia. Para opções de tags, veja [[Tags e capas]].
 
 ## Playlists
 
-```bash
-tidal-dl import-playlist playlist.csv                            # TXT, CSV ou JSON
-tidal-dl import-playlist https://listenbrainz.org/playlist/UUID  # ou link público do Deezer/Tidal
-tidal-dl import-playlist playlist.csv --dry-run                  # quantas faixas têm correspondência
+```sh
+tidal-dl import-playlist playlist.csv
+tidal-dl import-playlist playlist.csv --dry-run
 tidal-dl export-playlist https://tidal.com/browse/playlist/UUID --output mix.ultra.json
-tidal-dl sync-playlist https://tidal.com/browse/playlist/UUID    # pasta ⇄ playlist
+tidal-dl sync-playlist https://tidal.com/browse/playlist/UUID
 ```
 
-- O matching aceita sozinho a partir de 75% de similaridade e pergunta nas dúvidas (60 a 75%). `--auto` aceita sem perguntar. Com ISRC no manifesto, o ISRC exato vale antes de título e artista.
-- Spotify, Apple Music, YouTube e Qobuz não abrem por link sem login: exporte para CSV/JSON e importe o arquivo.
-- `sync-playlist` baixa o que falta, move o que saiu para `_removidas/` (nada é apagado) e reescreve o `.m3u8`.
-- **Limite:** o cliente da API só lê playlists e favoritos. Criar playlist na conta Tidal não é possível; o destino é a pasta local `Playlist/<nome>` com `.m3u8`.
+Importação aceita links públicos de ListenBrainz, Deezer e Tidal; arquivos TXT (artista — título), CSV (`artist,title`) e JSON (Spotify/Exportify, ListenBrainz JSPF ou histórico, Last.fm e manifestos Ultra Playlist). `-n/--name` escolhe nome da pasta local. Matching exato de ISRC tem prioridade; sem ISRC, usa título/artista e similaridade, perguntando nas dúvidas; `--auto` aceita correspondências a partir de 60%. `--dry-run` consulta e conta correspondências sem baixar nem gravar. Veja `import-playlist -h` para formato e comportamento atuais. Links de Spotify, Apple Music, YouTube e Qobuz não são lidos diretamente sem autenticação nesses serviços; exporte CSV/JSON compatível.
 
-## Artistas
-
-`tidal-dl artists` sincroniza artistas favoritados e discografias no catálogo e mostra quem tem lançamento novo pendente (`m 1,3` marca como conferido, `o N` abre o perfil, `--modo sorteio` sorteia um).
-
-## Estatísticas
-
-`tidal-dl stats` resume o que você baixou (`--artistas` lista todos, `--json` para scripts).
+`sync-playlist` baixa itens que faltam, reescreve `.m3u8` na ordem da playlist e move o que saiu para `_removidas/`, sem apagar. Só remove depois de baixar com êxito os itens novos. O cliente lê playlists e favoritos; não cria nem edita playlist na conta Tidal. Detalhes de fluxo e limites em [[Sincronização e backups]].

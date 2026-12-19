@@ -1,54 +1,42 @@
 # Login e primeiros passos
 
-## Entrar na conta
+## Autenticação
 
-```bash
-tidal-dl login            # PKCE: Lossless e Hi-Res (recomendado)
-tidal-dl login --device   # código de dispositivo: só AAC 320 kbps
-tidal-dl user             # conta, país, plano e qualidade máxima (--json para scripts)
-tidal-dl logout           # apaga o token salvo neste aparelho
+```sh
+tidal-dl login                  # PKCE; recomendado para Lossless/Hi-Res
+tidal-dl login --device         # código de dispositivo; limitado a AAC
+tidal-dl user                   # conta, país, plano e qualidade máxima
+tidal-dl user --json            # saída para scripts
+tidal-dl logout                 # remove credenciais locais
 ```
 
-No login PKCE o programa mostra um link, você entra no navegador e cola de volta a URL final. Erros comuns:
+No fluxo PKCE padrão, abra o link exibido, conclua a autorização e cole de volta a URL final recebida. Não cole a URL inicial de login. Se o app Tidal interceptar o redirecionamento, abra o link em outro navegador ou numa aba privada.
 
-- colar de volta a URL de login que o programa mostrou (ele avisa e pergunta de novo, até 3 vezes);
-- o app do Tidal abrir sozinho no fim e "engolir" o redirecionamento: abra o link de novo em outro navegador ou em aba anônima.
+Opcionalmente, registre seu app no painel de desenvolvedor Tidal e configure `TIDAL_DL_CLIENT_ID_PKCE`, `TIDAL_DL_PKCE_REDIRECT_URI` e, se exigido, `TIDAL_DL_CLIENT_SECRET_PKCE`. A URI de retorno precisa coincidir com a registrada. `TIDAL_DL_PKCE_SCOPE` pode especificar escopos disponíveis para o app. O retorno local pode abrir callback loopback; no a-Shell ainda há opção de colar a URL. Nunca publique o client secret.
 
-O token fica em `credentials.json` (permissão `0600`) ao lado do `config.ini`, ou no keyring do sistema quando existe. **Nunca compartilhe esse arquivo.**
+O token é guardado em `credentials.json` com permissão `0600`, ou no keyring quando habilitado. No a-Shell, o padrão é token em arquivo. `logout` remove o token salvo e informa se não conseguiu apagar item do keyring. Não compartilhe token nem arquivo de credenciais. Veja [[Configuração]].
 
-### App próprio no painel de desenvolvedor (opcional)
+## Assistente inicial
 
-Defina no ambiente local `TIDAL_DL_CLIENT_ID_PKCE`, `TIDAL_DL_PKCE_REDIRECT_URI` e, se o app exigir, `TIDAL_DL_CLIENT_SECRET_PKCE`. Com uma URI de retorno local (por exemplo `http://localhost:11112/callback`) o programa abre o navegador e recebe o retorno sozinho. O secret fica só no seu ambiente.
+No primeiro comando de download sem configuração, o assistente orienta cor, login, pasta, qualidade, formatos de nome e preferências. É possível pular login no assistente e fazê-lo depois. `config reset` ou `-r` reabre o assistente. `doctor` não inicia o wizard e não altera nada por padrão.
 
-## Assistente de configuração
+## Primeiro download
 
-Na primeira vez que você roda um comando de download sem `config.ini`, o assistente abre sozinho em 6 etapas: cor de destaque, login, pasta de downloads, qualidade, nomes de pastas/faixas e preferências, com resumo no fim. Se você interromper, rodar de novo retoma de onde parou.
-
-## Primeiros downloads
-
-```bash
-tidal-dl dl https://tidal.com/browse/album/123456          # álbum
-tidal-dl dl https://tidal.com/browse/track/123456 -q 2     # faixa em FLAC 16-bit
-tidal-dl dl https://tidal.com/browse/playlist/UUID         # playlist (+ .m3u8)
-tidal-dl dl https://tidal.com/browse/artist/123 --eps      # discografia, com EPs e singles
-tidal-dl dl lista.txt                                      # várias URLs, uma por linha
-tidal-dl search daft punk                                  # busca com seletor
+```sh
+tidal-dl dl https://tidal.com/browse/album/123456
+tidal-dl dl https://tidal.com/browse/track/123456 -q 2
+tidal-dl dl https://tidal.com/browse/playlist/UUID
+tidal-dl dl https://tidal.com/browse/artist/123 --eps
+tidal-dl search "nome do artista"
 ```
 
-## Qualidades (`-q`)
+`-q` aceita valores de `0` a `4`. O padrão é Hi-Res Lossless (4), mas a disponibilidade real depende da conta e da faixa. O fluxo de login por dispositivo só autoriza AAC. O programa reporta qualidade real e pode descer de nível se a API indicar que o pedido não está disponível; veja [[Download e qualidade]].
 
-| Valor | Qualidade |
-|---|---|
-| `0` | AAC 96 |
-| `1` | AAC 320 |
-| `2` | FLAC 16-bit/44,1 kHz |
-| `3` | Hi-Res legado (taxa por faixa) |
-| `4` | Hi-Res Lossless (FLAC 24-bit, taxa por faixa) |
+## Diagnóstico
 
-O programa só desce um degrau quando a API confirma que o nível está indisponível (`--no-fallback` desliga). Falha de rede, autenticação ou limite de requisições não vira fallback silencioso.
-
-## Conferir o ambiente
-
-```bash
-tidal-dl doctor        # somente leitura, sem mostrar segredos (--json disponível)
+```sh
+tidal-dl doctor
+tidal-dl user --json
 ```
+
+`doctor` verifica ambiente, configuração, credenciais, bancos e sentinelas sem mostrar segredos. Use `doctor --fix` somente se quiser que ajuste permissões seguras ou crie pasta de downloads faltante. Para outros problemas, veja [[Solução de problemas]].

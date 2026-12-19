@@ -1,50 +1,44 @@
 # Instalação
 
-Requisitos: **Python 3.10 ou superior** e uma assinatura ativa do Tidal. O `ffmpeg` é opcional.
+Requer Python **3.10 ou superior**. É necessária uma assinatura Tidal com acesso ao conteúdo que pretende baixar. FFmpeg é opcional para a instalação e o download de áudio.
 
 ## Desktop e servidor
 
-```bash
-pip install tidal-dl-ultra          # ou, na pasta do projeto: pip install ".[all]"
+```sh
+pip install tidal-dl-ultra
 tidal-dl login
 ```
 
-Os comandos `tidal-dl` e `tdl` ficam disponíveis. Também funciona `python -m tidal_dl`.
+Os scripts `tidal-dl` e `tdl` são instalados. Também é possível executar `python -m tidal_dl`. No checkout do projeto, instale com `pip install -e ".[all]"` para extras. Para desenvolver, consulte [[Desenvolvimento]].
 
 ## Extras opcionais
 
-| Extra | Instala | Para quê |
+| Extra | Dependência | Recurso |
 |---|---|---|
-| `speed` | rapidfuzz, brotli | fuzzy mais rápido e respostas comprimidas |
-| `analyze` | numpy | análise espectral no `inspect` |
-| `keyring` | keyring | guardar o token no chaveiro do sistema |
-| `video` | cryptography | decriptar segmentos AES-128 do HLS de vídeos |
-| `duplicates` | pyacoustid | `--find-duplicates` por fingerprint (precisa do `fpcalc`) |
-| `all` | todos | todos os extras |
+| `speed` | `rapidfuzz`, `brotli` | correspondência aproximada mais rápida e suporte a respostas comprimidas |
+| `analyze` | `numpy` | parte da análise espectral de `inspect` |
+| `keyring` | `keyring` | guardar token no chaveiro do sistema |
+| `video` | `cryptography` | segmentos HLS de vídeo com AES-128 |
+| `duplicates` | `pyacoustid` + programa externo `fpcalc` | fingerprint Chromaprint em `--find-duplicates` |
+| `all` | extras acima e `platformdirs` | conveniência para desktop |
 
-## Docker (NAS)
+O `pip` instala `pyacoustid`, mas não instala `fpcalc`. Sem os dois, a busca por fingerprint avisa e degrada para os outros critérios de duplicata. `numpy` não é necessário para áudio; sem ele, `inspect` omite a parte espectral. Veja [[Biblioteca]].
 
-```bash
-docker build -t tidal-dl-ultra .
-docker run -it -v ./config:/config -v ./downloads:/downloads tidal-dl-ultra login
-```
+## Docker
 
-A configuração fica em `./config/tidal-dl` e os downloads em `./downloads/TidalDownloads`. A imagem inclui `ffmpeg` e o `fpcalc` do Chromaprint.
+A imagem pode ser montada com `docker build -t tidal-dl-ultra .`. A receita do README monta `./config:/config` e `./downloads:/downloads`; a imagem inclui FFmpeg e `fpcalc`. Confira os caminhos do volume na configuração: downloads padrão ficam sob `/downloads/TidalDownloads` e configuração sob `/config/tidal-dl`.
 
 ## iPhone e iPad
 
-Veja [[iOS e a-Shell]].
+Use a aplicação a-Shell. As dependências obrigatórias são Python puro e não exigem compilação nativa. O procedimento e o uso de `~/Documents` estão em [[iOS e a-Shell]].
 
-## Atualizar
+## Atualização e configuração inicial
 
-```bash
-tidal-dl update          # confere o PyPI e atualiza (--check só confere; -y não pergunta)
+```sh
+tidal-dl update             # consulta o PyPI e oferece atualização
+tidal-dl update --check     # só consulta; código 10 indica versão nova
+tidal-dl -r                 # abre o assistente novamente
+tidal-dl doctor             # diagnóstico somente leitura
 ```
 
-## Resetar e limpar
-
-```bash
-tidal-dl -r              # roda o assistente de configuração de novo
-tidal-dl -p              # apaga o banco de "já baixados" (não mexe nos arquivos)
-tidal-dl -sc             # mostra a configuração atual
-```
+Na primeira execução de comando de download sem `config.ini`, abre o assistente de configuração. Interromper a configuração não apaga etapas já salvas. Veja [[Login e primeiros passos]].

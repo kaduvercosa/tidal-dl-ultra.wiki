@@ -1,40 +1,36 @@
 # Tags e capas
 
-## O que é gravado
+## Tags durante o download
 
-Título, artista, álbum, faixa e disco, data, ISRC, `BARCODE` (UPC), copyright, BPM, **ReplayGain de faixa e de álbum**, capa, letra e IDs do Tidal (`TIDALTRACKID`, `TIDALALBUMID`). Os IDs permitem ao `scan` reconhecer seus álbuns com certeza. Funciona em FLAC, M4A e MP3.
+Em FLAC, M4A e MP3, o downloader preenche metadados como título/artista/álbum, faixa/disco, data, ISRC, UPC (`BARCODE`), copyright, BPM, ReplayGain disponibilizado pelo serviço, capa, letra e IDs `TIDALTRACKID`/`TIDALALBUMID`. Os IDs ajudam `scan` a identificar álbuns. `LABEL`, `DATE` sem duplicação de `YEAR` e um `COMMENT` técnico registram origem, qualidade, duração, release, IDs e URLs. Tags antigas são preservadas. Valores desconhecidos não são inventados.
 
-Também entram `LABEL`, só `DATE` (sem `YEAR` duplicado) e um `COMMENT` técnico com fonte, qualidade, duração, tipo, lançamento, IDs e URLs. As tags que já existem no arquivo, inclusive de outro serviço, são preservadas.
+Nomes priorizam artistas com crédito principal (`MAIN`), tags mantêm lista de créditos. Tags multivalor podem ser usadas com `--multi-tags`; comportamento depende de player e contêiner. O resumo de download mostra qualidade solicitada e entregue e motivo do fallback, quando conhecido. O índice exibido é contínuo no lote; `TRACKTOTAL` continua sendo por disco.
 
-Nomes de arquivo usam o artista principal: `{artist}` e `{track_artist}` priorizam créditos `MAIN`. Tags e créditos mantêm a lista completa.
+## Letras e imagens
 
-## Qualidade real
+Letras sincronizadas e planas, seus campos de origem/idioma e `.lrc` são descritos em [[Letras]]. Por padrão, capa é salva ao lado do áudio como `cover.jpg`; embutir imagem usa `embed_art`/`-e`. `embedded_art_size` e `saved_art_size` aceitam pixels, `max` ou `org`. `--no-cover` não cria arquivo externo; `--no-embed-lyrics` não afeta imagem. `--og-cover` habilita pesquisa Apple HQ; detalhes abaixo.
 
-O resumo mostra índice, qualidade alvo, qualidade entregue e o motivo de qualquer limitação ou fallback. Sem fonte confiável, a qualidade sai como desconhecida, nunca inventada.
+## Retag de arquivos existentes
 
-O índice é um só em todo o terminal: álbum de um disco `[01/03]`, multi-disco `[01.01]` (disco.faixa), faixa avulsa `[03/12]` e playlist `[01/20]`. O `TRACKTOTAL` gravado é por disco.
-
-## Tags retroativas
-
-```bash
-tidal-dl tags ~/Music --dry-run                  # simula, com diff por campo
-tidal-dl tags ~/Music                            # corrige tags e capas pela API atual
-tidal-dl tags ~/Music --tags-only                # mantém a imagem intocada
-tidal-dl tags ~/Music --covers-only              # só troca a capa
-tidal-dl tags --offline --tags-only --calcular-replaygain ~/Music --dry-run
+```sh
+tidal-dl tags ~/Music --dry-run
+tidal-dl tags ~/Music --tags-only
+tidal-dl tags ~/Music --covers-only
+tidal-dl tags ~/Music --offline --tags-only --calcular-replaygain --dry-run
+tidal-dl tags --undo-list
+tidal-dl tags --undo
 ```
 
-- O gênero pode vir da Apple Music quando a correspondência do álbum é validada. Valores `None`/`null` deixam de ser gravados.
-- `--calcular-replaygain` mede o áudio localmente (FFmpeg, EBU R128, -18 LUFS) e preenche só `REPLAYGAIN_TRACK_GAIN`/`PEAK` ausentes ou zerados. Valores válidos são preservados e o FFmpeg é opcional.
-- `--force-covers` força a troca quando houver capa validada.
-- `--multi-tags`/`--no-multi-tags` controlam os campos multivalorados: `ARTIST`, `ALBUMARTIST`, os `*SORT` e os gêneros ficam em valores separados.
-- Estão disponíveis `--dry-run`, `--resume`, `--incremental`, `--undo` e `--undo-list`. Letras e `COMMENT` técnico são preservados.
+`tags` altera arquivos existentes. `--dry-run` apresenta diff por campo e não grava; `--tags-only` preserva imagem; `--covers-only` limita à capa; `--force-covers` força troca quando há imagem validada. `--resume`, `--incremental`, `--undo` e `--undo-list` gerenciam lotes/journals. Letras e `COMMENT` técnico são preservados. `--offline` usa dados disponíveis localmente, não consulta API para renovar metadados.
+
+`--calcular-replaygain` é retroativo, local e opcional; requer FFmpeg, calcula EBU R128 (-18 LUFS) e preenche apenas `REPLAYGAIN_TRACK_GAIN`/`PEAK` ausentes ou zerados, preservando valores válidos. Não confunda com ReplayGain de álbum/faixa que o serviço disponibiliza.
 
 ## Capa Apple HQ
 
-Com `og_cover = true` (padrão), a capa é buscada primeiro na Apple, na maior resolução que couber, com prova de identidade por UPC/ISRC (duração, posição, número de faixas, lista de faixas e imagem quando há Pillow). Sem correspondência confiável, vale a capa do Tidal. A origem fica em `COVER_SOURCE` e os links em `APPLE_MUSIC_TRACK_URL`/`APPLE_MUSIC_ALBUM_URL`. Em títulos Tidal com o sufixo `(Video Album)`, a busca ignora os clipes.
+`og_cover=true` torna a Apple Music a primeira fonte quando a correspondência é validada por UPC/ISRC e sinais do álbum/faixas; em caso de dúvida, permanece a imagem do Tidal. `COVER_SOURCE` registra a origem e os links `APPLE_MUSIC_TRACK_URL`/`APPLE_MUSIC_ALBUM_URL` podem ser gravados. `--og-cover` pode ativar na execução. É um recurso opcional de busca, dependente de catálogo/rede; não é recurso do serviço Tidal.
 
-## MusicBrainz e arquivos auxiliares
+## Créditos, tags e auxiliares
 
-- `--musicbrainz` (opt-in) grava os IDs quando título, versão, álbum e artista conferem.
-- `<Álbum> - Tracklist.txt` (créditos e letras), `.report.json` + `report.html` na pasta e `collection_index.jsonl` ao lado do banco. `--no-credits` desliga o encarte.
+`--no-credits` desliga geração de `<Álbum> - Tracklist.txt`; `--with-credits` força no download. O arquivo pode incluir créditos/notas, não é backup da mídia. `--musicbrainz` é opt-in e grava IDs quando faixa/álbum/artista/versão correspondem; adiciona consultas e tempo por faixa. `--multi-tags` e `--no-multi-tags` controlam campos ARTIST/ALBUMARTIST e sort tags como valores separados.
+
+Downloads podem criar relatório `.report.json`/`report.html` e índice `collection_index.jsonl` ao lado do banco. Diretórios e nomes definidos em [[Configuração]]. Para reversão e riscos de organização, veja [[Biblioteca]] e [[Sincronização e backups]].

@@ -1,28 +1,35 @@
 # Desenvolvimento
 
-## Rodar os testes
+## Testes e ambiente
 
-```bash
+```sh
 git clone https://github.com/kaduvercosa/tidal-dl-ultra.git
 cd tidal-dl-ultra
 pip install -e ".[dev]"
 pytest
-pytest --cov          # com o piso de cobertura de 80% do pyproject.toml
+pytest --cov
 ```
 
-Os testes usam um Tidal falso (`tests/unit/fakes.py`, `scenario.py`) e **nunca tocam a rede**. A camada HTTP (`net.py`) é injetável, então a lógica é testável sem `httpx`. Para as checagens de qualidade (ruff, mypy, vulture) use `pip install -e ".[dev-full]"`.
+`pytest --cov` aplica o piso de 80% configurado no `pyproject.toml`. Para checagens completas de qualidade, instale `pip install -e ".[dev-full]"`; o extra inclui pytest, Ruff, mypy e Vulture. Os testes usam clientes/servidores falsos e não acessam a rede real. Os testes de API v2 e vídeos também usam fixtures sintéticas. Consulte os workflows `.github/workflows/` para comandos de CI.
 
-## Estrutura
+## Organização do código
 
-- `tidal_dl/`: o programa.
-- `tests/`: suíte de testes.
-- `docs/`: eventos e hooks, Atalho do iOS e a camada experimental da API v2 ([`docs/TIDAL_API_V2.md`](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/docs/TIDAL_API_V2.md)).
-- [`SKILL.md`](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/SKILL.md) e [`CHANGELOG.md`](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/CHANGELOG.md).
+O código fica sob `tidal_dl/`, separado por domínio: `api`, `apple`, `auxiliares`, `biblioteca`, `cli`, `configuracao`, `downloads`, `letras`, `nucleo`, `playlists`, `rede`, `tags` e `ui`. `docs/ESTRUTURA_PACOTES.md` descreve os pacotes. Os testes correspondentes ficam em `tests/unit/`; os guias de engenharia ficam em `docs/`.
 
-## Núcleo compartilhado
+Letras, tags, nomes de biblioteca, UI e configuração usam `ultra-core`, com faixa de dependência definida em `pyproject.toml`. Alterações de comportamento devem incluir testes offline. Não inclua tokens, client secrets ou dados privados nos testes, issues ou repositório.
 
-Letras, tags, biblioteca, terminal e configuração moram no [ultra-core](https://github.com/kaduvercosa/ultra-core). O tidal-dl-ultra fixa uma faixa estreita (`ultra-core>=0.8.2,<0.9`), porque a API do núcleo ainda é 0.x.
+## API v2 experimental
 
-## Aviso legal
+O cliente `TidalAPIV2` lê recursos JSON:API e metadados de gênero. O fluxo normal de busca, catálogo e playback continua na API v1. `dl --api-v2-download` testa manifesto v2 em uma única URL de faixa. Requer app OAuth com acesso `THIRD_PARTY` e permissões aceitas pela Tidal; um escopo `playback` sozinho não garante o tier. O manifesto DRM não é baixado. Álbuns, playlists e filas não são aceitos por esse modo.
 
-Projeto independente, sem afiliação ao Tidal. Use apenas com a sua própria assinatura, para uso pessoal, e respeite os Termos de Serviço e as leis de direitos autorais do seu país. As credenciais de cliente OAuth embutidas são as usadas pela comunidade de ferramentas Tidal e podem ser substituídas por variáveis de ambiente. Licença: GPL-3.0.
+Testes locais e smoke test estão descritos em [docs/TIDAL_API_V2.md](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/docs/TIDAL_API_V2.md). O smoke test usa conta real e consultas de catálogo GET. Download v2 real depende do acesso concedido pela Tidal; não é o caminho padrão.
+
+## Validação e documentação
+
+```sh
+python -m compileall -q tidal_dl tests
+pytest -q
+ruff check .
+```
+
+O projeto é GPL-3.0-or-later e não é afiliado ao Tidal. Respeite os termos de serviço e as leis aplicáveis. O repositório mantém [README](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/README.md), [guia de eventos](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/docs/EVENTOS_E_HOOKS.md) e [guia do Atalho iOS](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/docs/IOS_ATALHO.md).
