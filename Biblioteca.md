@@ -5,7 +5,7 @@ O catálogo local (`library.db`, ao lado do `config.ini`) relaciona o que há na
 ## Retomada inteligente
 
 - Durante download, a pasta recebe `[IN PROGRESS]`; se restarem faixas, é marcada `[INCOMPLETE]`. Repetir o download ou `tidal-dl retry [PASTA]` busca apenas pendências registradas.
-- Uma faixa que não baixa pode deixar marcador `.missing.txt`; a sentinela `.streamrip.json` guarda estado e motivos. Temporários podem usar prefixo `~tmp_`.
+- Uma faixa que não baixa pode deixar `<nº>. <título> [INDISPONÍVEL].missing.txt`; a sentinela `.streamrip.json` guarda estado e motivos. O marcador some quando a faixa baixa numa nova tentativa. Temporários podem usar prefixo `~tmp_`.
 - Faixas ainda indisponíveis não são tratadas como falha recuperável pelo retry. `--no-sentinel` impede registrar estado e, portanto, retomar essas pendências.
 - `tidal_dl.db` deduplica downloads; `tidal-dl -p` apaga apenas esse banco, não os arquivos de áudio. Não use o banco como substituto de uma cópia da mídia.
 
@@ -22,7 +22,7 @@ tidal-dl doctor                            # diagnóstico somente leitura
 
 Para coleção grande: `sync-favorites` sem baixar, depois `scan`, e só então `--download-missing`. O `scan` cruza `TIDALALBUMID`, UPC, nome e correspondência aproximada; só associa sozinho quando o resultado é único e a contagem de faixas bate. Ambiguidade vai para revisão. Pastas `[INCOMPLETE]` não viram completas; multi-disco conta como um álbum. `library reconcile` lê o estado das pastas/sentinelas; `--fix` altera o catálogo para refletir pastas ausentes. `library history` lista sincronizações; `missing` e `review` ajudam a auditar; `reset-stuck` libera itens presos.
 
-`sync-db [PASTA]` varre tags para restaurar IDs Tidal ausentes no banco de downloads; quando não há ID, pode consultar por ISRC e requer login. `artists` sincroniza artistas favoritados e discografias (álbuns, EPs e singles) no catálogo e mostra lançamentos pendentes. Não cria playlist de controle na conta, que a API usada não permite.
+`sync-db [PASTA]` varre tags para restaurar IDs Tidal ausentes no banco de downloads; quando não há ID, pode consultar por ISRC e requer login. `artists` sincroniza artistas favoritados e discografias (álbuns, EPs e singles) no catálogo e mostra lançamentos pendentes. Também pode sincronizar uma checklist do Apple Notas: `artists --sincronizar-checklist [ARQUIVO]` usa por padrão `tracklist-artists.txt` ao lado do `config.ini`, com entradas que incluem nome, `TIDAL_ID` e URL. `--espelhar` faz a checklist comandar os estados no banco; `--atualizar-seguidos` atualiza a lista via API e requer login. A saída `--json` inclui artistas seguidos que faltam na nota. Não cria playlist de controle na conta, que a API usada não permite.
 
 ## Revisão, organização e duplicatas
 

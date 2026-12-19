@@ -13,7 +13,7 @@ A configuração persistente fica em `config.ini`, seção `[tidal]`. A precedê
 
 O extra `all` inclui `platformdirs`, que escolhe o caminho de configuração do sistema; sem a dependência, usa-se o fallback indicado. Os bancos, credenciais em arquivo e fila ficam junto à configuração do perfil. Música (`directory`) e vídeos (`video_directory`) são diretórios separados. No a-Shell, caminhos relativos e `~/...` ficam sob Documents; caminhos externos, inclusive escolhidos para iCloud Drive, permanecem externos. Isso não configura sincronização automática. Veja [[Sincronização e backups]].
 
-No download, o destino configurado ou fornecido é tentado normalmente primeiro. Uma pasta ausente, mas criável, é criada e usada. O programa comprova que consegue gravar; se o local falhar, usa apenas para aquela operação o default do projeto, avisa o motivo e o caminho efetivo, sem mudar o `config.ini`. No a-Shell, os defaults ficam em `$TIDAL_DL_IOS_HOME/TidalDownloads` e `$TIDAL_DL_IOS_HOME/TIDAL Vídeos`; sem essa variável, ficam sob `~/Documents`. Assim, uma pasta iCloud continua sendo tentada normalmente; se estiver indisponível, a mídia e os artefatos do download vão ao default do dispositivo, com aviso. Credenciais, bancos e outros dados independentes do download não são deslocados. Se o default também não aceitar escrita, o download termina com erro explícito.
+O destino de áudio e vídeo é testado antes da transferência; se não puder ser criado ou gravado, há fallback para o default runtime correspondente, com aviso do caminho e motivo, sem alterar `config.ini`. Os defaults exatos e o comportamento para falhas locais depois do início estão em [[Armazenamento e falhas de escrita]].
 
 ## Comandos
 

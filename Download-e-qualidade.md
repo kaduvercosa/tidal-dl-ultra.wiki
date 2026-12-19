@@ -14,9 +14,9 @@ tidal-dl dl lista.txt --dry-run
 
 ## Destino, escrita e fallback
 
-Cada download tenta primeiro o destino configurado/fornecido. Diretórios ausentes que possam ser criados são criados e usados; a queda para fallback só ocorre depois que criar ou testar escrita no destino falha. O fallback é por operação e por tipo de mídia: usa `default_download_folder()` do projeto para áudio e `default_video_folder()` para vídeo, sem inventar um caminho fixo nem alterar o valor original de `config.ini`. O aviso informa o local indisponível, o motivo e o caminho efetivo. Artefatos que pertencem ao download (capa, letra, sentinela, relatórios, playlist e sidecar de vídeo) permanecem junto à mídia no fallback. Credenciais, bancos, configuração e demais dados de perfil independentes não são movidos. Se o default também falhar, o programa mostra erro explícito.
+O programa tenta primeiro o destino escolhido e testa a escrita antes de iniciar a transferência. Se a criação ou o teste falhar, usa o default de áudio ou vídeo para aquela operação, informa caminho e motivo e mantém `config.ini` inalterado. Os defaults são `$TIDAL_DL_IOS_HOME/TidalDownloads` e `$TIDAL_DL_IOS_HOME/TIDAL Vídeos` no a-Shell quando a variável existe; sem ela, são `~/Documents/TidalDownloads` e `~/Documents/TIDAL Vídeos`. Nos demais runtimes, são `TidalDownloads` e `TIDAL Vídeos` relativos ao diretório de trabalho atual. Capas, letras, relatórios, sentinelas e outros artefatos do download acompanham a mídia. Configuração, credenciais e bancos não são deslocados. Os detalhes de falhas antes e depois do início estão em [[Armazenamento e falhas de escrita]].
 
-No a-Shell/iOS, `directory`/`video_directory` em iCloud Drive ou outra pasta externa são tentados normalmente. Se iCloud estiver indisponível ou sem acesso, a mídia é gravada em `~/Documents/TidalDownloads` (áudio) ou `~/Documents/TIDAL Vídeos` (vídeo), com aviso. Nos demais sistemas, valem os defaults runtime existentes no projeto (`TidalDownloads` para áudio e `TIDAL Vídeos` para vídeo, relativos ao diretório de trabalho); a implementação usa as funções de default, não paths fixados separadamente.
+Depois que a transferência começa, falha local de escrita, como `ENOSPC` ou `EACCES`, interrompe o item: não há troca de destino, downgrade de qualidade nem retry de rede para contornar erro local. O item não é marcado como concluído. Áudio é preparado em staging e publicado no nome final somente após a verificação; um arquivo final já existente é preservado. Essa etapa não é a decodificação adicional opcional de `--verify-download`.
 
 ## Níveis de áudio
 
@@ -46,6 +46,8 @@ FFmpeg é opcional para baixar e remuxar áudio. É necessário para alguns recu
 - `--limit-rate 2M` limita a banda total. `--proxy URL` define proxy. `--retries` é uma chave de configuração, não uma flag de download.
 - `--check-storage` é o padrão: estima e verifica espaço livre antes de cada álbum. `--no-check-storage` desativa essa verificação. `--verify-download` pede ao FFmpeg que decodifique cada faixa depois do download; não é padrão.
 - `--no-progress` desliga a barra. `--progress-json` emite eventos de progresso em JSON, úteis para scripts.
+
+O cabeçalho indica a qualidade pedida e, quando disponível, o máximo anunciado pelo catálogo. A árvore e o resumo mostram a qualidade real entregue por faixa e o motivo de limitações ou fallback. A numeração usa `[01/03]` em álbum de um disco, `[01.01]` em multi-disco, `[03/12]` quando o total de uma faixa avulsa é conhecido e `[03]` quando não é; playlist usa posição/total, como `[01/20]`. O total gravado em `TRACKTOTAL` é por disco.
 
 Downloads incompletos deixam marcadores e sentinela para retomada. A pasta recebe `[IN PROGRESS]` durante a execução e `[INCOMPLETE]` se faltam faixas; repetir o mesmo download ou usar `tidal-dl retry [PASTA]` tenta somente as faixas registradas como pendentes, sem tocar nas já baixadas. `--no-sentinel` impede esse registro e, por isso, não permite ao `retry` recuperar as pendências daquele álbum. Ver [[Biblioteca]] e [[Solução de problemas]].
 

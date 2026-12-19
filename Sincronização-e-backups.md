@@ -20,7 +20,7 @@ Em coleção já existente, sincronize primeiro os favoritos sem baixar; depois 
 
 `export-playlist URL --output ARQUIVO.json` exporta metadados e ISRC para o manifesto portátil Ultra Playlist, sem áudio ou credenciais. `import-playlist` aceita TXT, CSV e JSON exportados e algumas playlists públicas por link. Faz matching com o catálogo Tidal e grava faixas numa pasta local, com `.m3u8`. Spotify, Apple Music, YouTube e Qobuz não são importados por link direto sem login nesses serviços; exporte um arquivo compatível.
 
-`sync-playlist URL` compara uma playlist Tidal com a pasta local: baixa itens ausentes, reescreve `.m3u8` na ordem atual e move faixas que saíram para `_removidas/`. Não apaga essas faixas. Arquivos sem `TIDALTRACKID` são reconhecidos por ISRC ou título e artista e não são removidos. A remoção local só ocorre depois que todos os downloads novos dão certo. Por padrão, o comando pede confirmação; `-y` pula a pergunta.
+`sync-playlist URL` compara uma playlist Tidal com a pasta local: baixa itens ausentes, reescreve `.m3u8` na ordem atual e move faixas que saíram para `_removidas/`. Não apaga essas faixas. Arquivos sem `TIDALTRACKID` são reconhecidos por ISRC ou título e artista e não são removidos. A remoção local só ocorre depois que todos os downloads novos dão certo. Antes de escanear, o comando valida o destino efetivo; se o configurado estiver indisponível, usa o fallback anunciado. Se nem o fallback aceitar escrita, encerra sem escanear nem remover arquivos. Por padrão, o comando pede confirmação; `-y` pula a pergunta. Veja [[Armazenamento e falhas de escrita]].
 
 O cliente do projeto lê playlists e favoritos, mas não cria nem altera playlists na conta Tidal. A sincronização é da pasta local em relação à playlist remota.
 

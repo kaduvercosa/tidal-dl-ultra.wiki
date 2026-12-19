@@ -21,13 +21,13 @@ tidal-dl tags --undo-list
 tidal-dl tags --undo
 ```
 
-`tags` altera arquivos existentes. `--dry-run` apresenta diff por campo e não grava; `--tags-only` preserva imagem; `--covers-only` limita à capa; `--force-covers` força troca quando há imagem validada. `--resume`, `--incremental`, `--undo` e `--undo-list` gerenciam lotes/journals. Letras e `COMMENT` técnico são preservados. `--offline` usa dados disponíveis localmente, não consulta API para renovar metadados.
+`tags` altera arquivos existentes. `--dry-run` apresenta diff por campo e não grava; `--tags-only` preserva imagem; `--covers-only` limita à capa; `--both` é o modo padrão; `--force-covers` força troca quando há imagem validada. `--resume`, `--incremental`, `--undo` e `--undo-list` gerenciam lotes/journals. Letras e `COMMENT` técnico são preservados. Campos sem valor (`None`/`null`) não são gravados, e ReplayGain zero da API não substitui valor válido já presente. `--offline` usa dados disponíveis localmente, não consulta API para renovar metadados.
 
 `--calcular-replaygain` é retroativo, local e opcional; requer FFmpeg, calcula EBU R128 (-18 LUFS) e preenche apenas `REPLAYGAIN_TRACK_GAIN`/`PEAK` ausentes ou zerados, preservando valores válidos. Não confunda com ReplayGain de álbum/faixa que o serviço disponibiliza.
 
 ## Capa Apple HQ
 
-`og_cover=true` torna a Apple Music a primeira fonte quando a correspondência é validada por UPC/ISRC e sinais do álbum/faixas; em caso de dúvida, permanece a imagem do Tidal. `COVER_SOURCE` registra a origem e os links `APPLE_MUSIC_TRACK_URL`/`APPLE_MUSIC_ALBUM_URL` podem ser gravados. `--og-cover` pode ativar na execução. É um recurso opcional de busca, dependente de catálogo/rede; não é recurso do serviço Tidal.
+`og_cover=true` torna a Apple Music a primeira fonte quando a correspondência é validada por UPC/ISRC e sinais do álbum/faixas; quando há Pillow, a imagem também participa da validação. Sem correspondência confiável, permanece a capa do Tidal. Para títulos Tidal com sufixo `(Video Album)`, a busca remove o sufixo e compara somente faixas de áudio, não clipes. `COVER_SOURCE` registra a origem e os links `APPLE_MUSIC_TRACK_URL`/`APPLE_MUSIC_ALBUM_URL` podem ser gravados. `--og-cover` pode ativar na execução. É um recurso opcional de busca, dependente de catálogo/rede; não é recurso do serviço Tidal.
 
 ## Créditos, tags e auxiliares
 

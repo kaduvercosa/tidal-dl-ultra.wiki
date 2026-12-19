@@ -1,6 +1,6 @@
 # Comandos
 
-Cada comando tem ajuda própria: `tidal-dl <comando> -h`. A tela inicial, também mostrada por `tidal-dl` sem argumentos, lista os comandos. Consulte [[Download e qualidade]] para flags de mídia e [[Configuração]] para chaves persistentes.
+Cada comando tem ajuda própria: `tidal-dl <comando> -h`. A tela inicial, também mostrada por `tidal-dl` sem argumentos, lista os comandos. Consulte [[Download e qualidade]] para flags de mídia, [[Configuração]] para chaves persistentes e [[Armazenamento e falhas de escrita]] para seleção de destino e erros locais.
 
 ## Download e busca
 
@@ -16,6 +16,8 @@ Cada comando tem ajuda própria: `tidal-dl <comando> -h`. A tela inicial, també
 | `export-playlist <URL> --output ARQUIVO` | Salva manifesto JSON portátil, sem mídia nem credenciais. |
 | `sync-playlist <URL>` (`sp`) | Compara playlist Tidal e pasta local, baixando ausentes e movendo removidas para `_removidas/`. |
 | `sync-favorites` (`sf`) | Sincroniza favoritos com o catálogo local; download é opcional. |
+
+Na interface de busca, `--layout auto|cartao|compacto|tabela` escolhe a apresentação. `c` alterna o modo compacto; `o` muda a ordenação entre relevância, data, título, artista e qualidade. `n` inicia busca nova, `m` abre o menu e `b` abre o artista. A caixa de busca mantém histórico pelas setas ↑/↓.
 
 `--api-v2-download` é um opt-in experimental de `dl` para uma única faixa e requer acesso TIDAL `THIRD_PARTY`; o download padrão continua na API v1. Veja [[Desenvolvimento]].
 

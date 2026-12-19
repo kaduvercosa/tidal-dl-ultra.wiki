@@ -21,6 +21,7 @@ Para requisitos, extras e a-Shell, consulte [[Instalação]]. Para login e prime
 - Grava tags, letras, capas e metadados; inclui comandos retroativos para letras e tags. Consulte [[Letras]] e [[Tags e capas]].
 - Oferece hooks opcionais para eventos, webhooks, ntfy e reescaneamento de servidores de música. Consulte [[Hooks e eventos]].
 - Funciona em iPhone/iPad com a-Shell, usando Documents ou uma pasta externa escolhida no app Arquivos. O projeto não sincroniza automaticamente com iCloud. Consulte [[iOS e a-Shell]] e [[Sincronização e backups]].
+- Testa destinos de áudio/vídeo antes do download, usa fallback runtime com aviso quando necessário e registra falhas de escrita durante a transferência sem declarar sucesso. Consulte [[Armazenamento e falhas de escrita]].
 
 ## Navegação
 
@@ -30,6 +31,7 @@ Para requisitos, extras e a-Shell, consulte [[Instalação]]. Para login e prime
 | [[Login e primeiros passos]] | OAuth, assistente inicial e primeiros comandos |
 | [[Comandos]] | subcomandos, opções globais e códigos de saída |
 | [[Download e qualidade]] | tiers, fallback, transporte, retomada e nomes |
+| [[Armazenamento e falhas de escrita]] | destinos, defaults por runtime, staging de áudio e falhas locais |
 | [[Configuração]] | `config.ini`, perfis, pastas e variáveis |
 | [[Biblioteca]] | catálogo, scan, favoritos, duplicatas e revisão |
 | [[Sincronização e backups]] | playlists, diretórios, iCloud e cópias manuais |

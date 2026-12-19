@@ -5,6 +5,7 @@
 * [[Login e primeiros passos]]
 * [[Comandos]]
 * [[Download e qualidade]]
+* [[Armazenamento e falhas de escrita]]
 * [[Configuração]]
 * [[Biblioteca]]
 * [[Sincronização e backups]]
