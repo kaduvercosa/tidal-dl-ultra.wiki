@@ -12,6 +12,12 @@ tidal-dl dl lista.txt --dry-run
 
 `--dry-run` consulta e lista o que seria feito sem baixar, gravar arquivos nem executar hooks. Em downloads em lote, um item que falha não impede o processamento dos seguintes; o resultado e o código de saída indicam falhas.
 
+## Destino, escrita e fallback
+
+Cada download tenta primeiro o destino configurado/fornecido. Diretórios ausentes que possam ser criados são criados e usados; a queda para fallback só ocorre depois que criar ou testar escrita no destino falha. O fallback é por operação e por tipo de mídia: usa `default_download_folder()` do projeto para áudio e `default_video_folder()` para vídeo, sem inventar um caminho fixo nem alterar o valor original de `config.ini`. O aviso informa o local indisponível, o motivo e o caminho efetivo. Artefatos que pertencem ao download (capa, letra, sentinela, relatórios, playlist e sidecar de vídeo) permanecem junto à mídia no fallback. Credenciais, bancos, configuração e demais dados de perfil independentes não são movidos. Se o default também falhar, o programa mostra erro explícito.
+
+No a-Shell/iOS, `directory`/`video_directory` em iCloud Drive ou outra pasta externa são tentados normalmente. Se iCloud estiver indisponível ou sem acesso, a mídia é gravada em `~/Documents/TidalDownloads` (áudio) ou `~/Documents/TIDAL Vídeos` (vídeo), com aviso. Nos demais sistemas, valem os defaults runtime existentes no projeto (`TidalDownloads` para áudio e `TIDAL Vídeos` para vídeo, relativos ao diretório de trabalho); a implementação usa as funções de default, não paths fixados separadamente.
+
 ## Níveis de áudio
 
 | `-q` | Tier solicitado | Saída típica |
