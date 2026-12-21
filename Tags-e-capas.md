@@ -29,6 +29,18 @@ estão em [[Letras]]. Por padrão, a capa é salva ao lado do áudio como
 arquivo externo; `--no-embed-lyrics` não afeta a imagem. `--og-cover`
 habilita a pesquisa Apple HQ (abaixo).
 
+A capa é buscada **uma vez por álbum** e reutilizada (embutida e, quando
+pedido, salva como `cover.jpg`) em todas as faixas dele; em playlist, as
+faixas são agrupadas por álbum e cada álbum busca a sua uma vez só. A
+tela avisa esse reuso **uma única vez** por álbum — o rótulo da capa não
+se repete em cada faixa da árvore. Faixa avulsa busca só a própria capa
+e mantém o rótulo dela. Os tamanhos da capa Apple são sondados com HEADs
+em paralelo e só o maior que couber no teto de 16 MiB é baixado, em
+streaming com aborto no teto (a capa do Tidal também); álbum/faixa/
+playlist já no disco não buscam capa nem gênero, salvo se faltar o
+`cover.jpg` com `save_cover_file` ou com `--verify-download` — ver
+[[Desempenho-e-paralelismo]].
+
 ## Retag de arquivos existentes
 
 ```sh

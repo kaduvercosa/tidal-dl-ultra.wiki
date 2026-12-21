@@ -6,7 +6,12 @@ comandos e flags ao programa certo.
 
 - Lote misto (URLs de serviços diferentes no mesmo comando), `@lista.txt`,
   `--simular`.
-- Busca/comparação, fila, `doctor` e config própria em `Documents/.ultra-dl`.
+- Busca perguntando a plataforma: `udl search <termo>` (alias `buscar`) abre o painel **Buscar onde?** (1 Qobuz, 2 Tidal, 3 Ambos); `--em` vai direto e `comparar` busca nos dois. A busca escolhida roda a
+  busca de cada programa, um depois do outro; `udl comparar <termo>`
+  (alias `compare`) mostra a mesma busca nos dois para comparar lado a
+  lado; `--em qobuz|tidal|ambos` escolhe o programa. É a busca `search`
+  de cada programa por baixo (no tidal, ver [[Comandos]]).
+- Fila, `doctor` e config própria em `Documents/.ultra-dl`.
 - Programa da URL não instalado: avisa com a instrução de instalação
   **por dispositivo** (iOS/a-Shell, Termux, Windows, macOS, Linux), sem um
   ausente bloquear o outro. Programa instalado mas quebrado vira aviso

@@ -25,13 +25,17 @@ macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
 ## Estado: master × PyPI (honesto)
 
 - **PyPI: 0.5.8.5** (2026-12-19), que pede `ultra-core>=0.8.2,<0.9`.
-- **`master` (commit `538f92a`, 2026-12-21) ainda é 0.5.8.5 no
+- **`master` (commit `4118930`, 2026-12-21) ainda é 0.5.8.5 no
   `__version__`**, com uma seção `[Unreleased]` grande por cima: pool com
   backpressure e pipeline rede/pós, desempenho/HLS em janela paralela
-  (PR #109), canary sem conta (PR #108), autocorreção de caminho de
-  container iOS antigo, `accent_color` por nome, paridade visual de
-  config/inspect/auth, COMMENT destrinchado e links segmentados dentro do
-  painel (PR #111) e matriz de CI Python 3.10–3.15. A master pede
+  (PR #109) e a segunda fatia de desempenho (PR #113: executores
+  dedicados, janela DASH/HLS com orçamento de bytes, capa por tipo
+  reutilizada por álbum com aviso único na tela, pré-checagem de
+  já-existe, prefetch do próximo álbum e gravações em lote), canary sem
+  conta (PR #108), autocorreção de caminho de container iOS antigo,
+  `accent_color` por nome, paridade visual de config/inspect/auth,
+  COMMENT destrinchado e links segmentados dentro do painel (PR #111) e
+  matriz de CI Python 3.10–3.15. A master pede
   `ultra-core>=0.9.1,<0.10`.
 - Não confunda "está na master" com "está no PyPI": quem instala do PyPI
   não recebe as fatias acima até a próxima publicação. Para usar a master,
