@@ -1,0 +1,56 @@
+# Inspect — painéis, COMMENT e links segmentados
+
+`tidal-dl inspect [ARQUIVO_OU_PASTA]` inspeciona um arquivo de áudio
+local ou navega por uma pasta de downloads.
+
+## Arquivo: os painéis
+
+O relatório sai em painéis, todos na mesma largura:
+
+- **INSPETOR DE ÁUDIO** — codec, qualidade real, bitrate, encoder, MD5.
+- **IDENTIFICAÇÃO / FAIXA E DISCO / CÓDIGOS E SELOS / IDS DO TIDAL** — as
+  tags que o programa entende, por assunto.
+- **LINKS** — faixa/álbum/artista no Tidal, Qobuz e Apple Music, com
+  rótulo legível (`Faixa no Tidal:`, `Faixa na Apple Music:`...) e cada
+  URL quebrando visualmente **dentro do retângulo, sem vazar das bordas e
+  sem aumentar o painel**: continua um link só (cada segmento visual leva
+  OSC 8 para a URI inteira, todos com o mesmo `id`), e tocar/clicar
+  qualquer pedaço abre o endereço completo. Vale também para a URL de
+  login e para o link do `inspect --abrir`.
+- **OUTRAS TAGS** — tudo o que não entrou nos grupos acima.
+- **COMMENT** — o comentário técnico destrinchado em painel próprio: cada
+  parte (`Fonte:`, `Qualidade:`, `Hi-res:`, `Duração:`, `Tipo:`,
+  `Lançamento:`, `Trk ID:`, capa, letra) na sua linha, rótulo em
+  `accent_color` e valor na cor padrão; os links (`Faixa Tidal:`,
+  `Faixa Apple Music:`...) em linhas próprias, clicáveis como no painel
+  LINKS. COMMENT antigo colapsado numa linha só também é destrinchado
+  pelos rótulos conhecidos.
+- **CAPAS EMBUTIDAS**, **LETRAS**, **DIAGNÓSTICO** e **SENTINELA DA
+  PASTA**.
+
+Sem cor (`--no-color`/`NO_COLOR`), sem terminal interativo ou no modo
+Atalho, cada URL do painel LINKS sai **inteira numa linha só, fora do
+retângulo**, pronta para copiar (sem clique OSC 8 para compensar a
+quebra, copiar a versão segmentada pegaria só um pedaço).
+
+> Estado: COMMENT destrinchado e links segmentados estão na `master`
+> (PR #111), ainda não publicados no PyPI (0.5.8.5). A confirmação do
+> toque em cada segmento no iPhone/a-Shell real continua pendente.
+
+## Opções
+
+- `inspect PASTA` — navegador de arquivos em tela cheia.
+- `inspect PASTA --resumo` — resumo das faixas da pasta, sem navegador.
+- `inspect PASTA --auditar` — confere pasta, sentinela e COMMENT contra o
+  áudio real.
+- `inspect ... --json` — relatório em JSON, para scripts.
+- `inspect ... --completo` — também decodifica o áudio inteiro
+  (integridade) e mede volume/pico com o ffmpeg, quando disponível.
+- `inspect ARQUIVO --sem-espectro` — pula a análise espectral (extra
+  `analyze`/numpy; sem ele, o relatório sai sem o veredito de
+  autenticidade, com aviso).
+- `inspect ARQUIVO --comparar` — compara com o Tidal (com login) e simula
+  o comando `tags` numa cópia; nada é gravado.
+- `inspect ARQUIVO --abrir DESTINO` — abre o link gravado no arquivo
+  (`tidal`, `album`, `artista`, `qobuz`, `apple`, `apple-album`); se não
+  conseguir abrir, mostra o link no painel LINKS para tocar/copiar.

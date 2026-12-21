@@ -10,19 +10,41 @@ pytest
 pytest --cov
 ```
 
-`pytest --cov` aplica o piso de 80% configurado no `pyproject.toml`. Para checagens completas de qualidade, instale `pip install -e ".[dev-full]"`; o extra inclui pytest, Ruff, mypy e Vulture. Os testes usam clientes/servidores falsos e não acessam a rede real. Os testes de API v2 e vídeos também usam fixtures sintéticas. Consulte os workflows `.github/workflows/` para comandos de CI.
+`pytest --cov` aplica o piso de 80% configurado no `pyproject.toml`. Para
+checagens completas de qualidade, instale `pip install -e ".[dev-full]"`;
+o extra inclui pytest, Ruff, mypy e Vulture. Os testes usam
+clientes/servidores falsos e não acessam a rede real. Os testes de API v2
+e de vídeos também usam fixtures sintéticas. Consulte os workflows
+`.github/workflows/` para os comandos de CI e [[Python]] para a matriz
+3.10–3.15 e as regras de lint/tipos. Instalação editável (master) está em
+[[Instalação]]; o vigia sem conta, em [[Canary]].
 
 ## Organização do código
 
-O código fica sob `tidal_dl/`, separado por domínio: `api`, `apple`, `auxiliares`, `biblioteca`, `cli`, `configuracao`, `downloads`, `letras`, `nucleo`, `playlists`, `rede`, `tags` e `ui`. `docs/ESTRUTURA_PACOTES.md` descreve os pacotes. Os testes correspondentes ficam em `tests/unit/`; os guias de engenharia ficam em `docs/`.
+O código fica sob `tidal_dl/`, separado por domínio: `api`, `apple`,
+`auxiliares`, `biblioteca`, `cli`, `configuracao`, `downloads`, `letras`,
+`nucleo`, `playlists`, `rede`, `tags` e `ui`.
+`docs/ESTRUTURA_PACOTES.md` descreve os pacotes. Os testes correspondentes
+ficam em `tests/unit/`; os guias de engenharia ficam em `docs/`.
 
-Letras, tags, nomes de biblioteca, UI e configuração usam `ultra-core`, com faixa de dependência definida em `pyproject.toml`. Alterações de comportamento devem incluir testes offline. Não inclua tokens, client secrets ou dados privados nos testes, issues ou repositório.
+Letras, tags, nomes de biblioteca, UI e configuração usam o ultra-core,
+com a faixa de dependência definida no `pyproject.toml`. Alterações de
+comportamento devem incluir testes offline. Não inclua tokens, client
+secrets ou dados privados nos testes, issues ou repositório.
 
 ## API v2 experimental
 
-O cliente `TidalAPIV2` lê recursos JSON:API e metadados de gênero. O fluxo normal de busca, catálogo e playback continua na API v1. `dl --api-v2-download` testa manifesto v2 em uma única URL de faixa. Requer app OAuth com acesso `THIRD_PARTY` e permissões aceitas pela Tidal; um escopo `playback` sozinho não garante o tier. O manifesto DRM não é baixado. Álbuns, playlists e filas não são aceitos por esse modo.
+O cliente `TidalAPIV2` lê recursos JSON:API e metadados de gênero. O
+fluxo normal de busca, catálogo e playback continua na API v1.
+`dl --api-v2-download` testa o manifesto v2 em uma única URL de faixa.
+Requer app OAuth com acesso `THIRD_PARTY` e permissões aceitas pela
+Tidal; um escopo `playback` sozinho não garante o tier. Manifesto DRM não
+é baixado. Álbuns, playlists e filas não são aceitos por esse modo.
 
-Testes locais e smoke test estão descritos em [docs/TIDAL_API_V2.md](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/docs/TIDAL_API_V2.md). O smoke test usa conta real e consultas de catálogo GET. Download v2 real depende do acesso concedido pela Tidal; não é o caminho padrão.
+Testes locais e smoke test estão descritos em
+[docs/TIDAL_API_V2.md](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/docs/TIDAL_API_V2.md).
+O smoke test usa conta real e consultas de catálogo GET. Download v2 real
+depende do acesso concedido pela Tidal; não é o caminho padrão.
 
 ## Validação e documentação
 
@@ -32,4 +54,11 @@ pytest -q
 ruff check .
 ```
 
-O projeto é GPL-3.0-or-later e não é afiliado ao Tidal. Respeite os termos de serviço e as leis aplicáveis. O repositório mantém [README](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/README.md), [guia de eventos](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/docs/EVENTOS_E_HOOKS.md) e [guia do Atalho iOS](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/docs/IOS_ATALHO.md).
+O projeto é GPL-3.0-or-later e não é afiliado ao Tidal. Respeite os
+termos de serviço e as leis aplicáveis. O repositório mantém o
+[README](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/README.md),
+o [guia de eventos](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/docs/EVENTOS_E_HOOKS.md)
+e o [guia do Atalho iOS](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/docs/IOS_ATALHO.md).
+Mudança de comando, chave de config, instalação, login, qualidade/vídeo,
+inspect, `udl`, canary, faixa de Python ou desempenho atualiza
+README/CHANGELOG no PR e a página correspondente desta wiki.

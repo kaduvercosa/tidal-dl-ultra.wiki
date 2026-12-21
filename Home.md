@@ -1,51 +1,89 @@
 # tidal-dl-ultra
 
-`tidal-dl-ultra` é um cliente de terminal em Python para baixar áudio do Tidal nos tiers disponíveis à conta, organizar arquivos locais e manter um catálogo local. Também oferece downloads HLS de vídeos musicais, com as limitações de plataforma descritas em [[Vídeos]] e [[Limitações e suporte]]. É um projeto independente, sem afiliação ao Tidal.
+Downloader de terminal para o Tidal (Lossless/Hi-Res, vídeo musical e
+`[ATMOS]` quando a conta/entrega traz esse conteúdo), irmão do
+qobuz-dl-ultra, sobre o núcleo compartilhado **ultra-core**. Núcleo 100%
+Python puro: instala e roda no a-Shell (iPhone/iPad), Termux, Windows,
+macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
 
-## Comece
+- Comandos: `tidal-dl` e `tdl` (o mesmo programa); no a-Shell também vale
+  `python3 -m tidal_dl`.
+- Tela inicial (sem argumentos, terminal interativo): logo em
+  `accent_color`, só `v{versão}` em cinza, centralizado logo abaixo do
+  logo, e painéis de sessão/comandos/primeiros passos. Sem `config.ini`,
+  um comando de download abre o assistente de primeira configuração.
+- Qualidade mostrada é sempre a **real do conteúdo entregue** (cabeçalho,
+  árvore, resumo, tags e nome da pasta, ex.: `[FLAC 24／96]` no disco),
+  nunca o teto do nível configurado. Álbum/playlist com qualidades mistas
+  mostram o agregado real. Ver [[Qualidade-e-vídeo]].
+- Regra das tags e do resumo: valor existente nunca é apagado com vazio;
+  só é substituído por valor novo.
+- Somente streams de áudio sem criptografia: stream protegido tenta a
+  qualidade abaixo; não há descriptografia de áudio no projeto. Vídeo HLS
+  com AES-128 é o mecanismo padrão do formato (chave no manifesto), não DRM.
 
-```bash
-pip install tidal-dl-ultra
-tidal-dl login
-tidal-dl dl https://tidal.com/browse/album/123456
-```
+## Estado: master × PyPI (honesto)
 
-Para requisitos, extras e a-Shell, consulte [[Instalação]]. Para login e primeiros downloads, veja [[Login e primeiros passos]].
+- **PyPI: 0.5.8.5** (2026-12-19), que pede `ultra-core>=0.8.2,<0.9`.
+- **`master` (commit `538f92a`, 2026-12-21) ainda é 0.5.8.5 no
+  `__version__`**, com uma seção `[Unreleased]` grande por cima: pool com
+  backpressure e pipeline rede/pós, desempenho/HLS em janela paralela
+  (PR #109), canary sem conta (PR #108), autocorreção de caminho de
+  container iOS antigo, `accent_color` por nome, paridade visual de
+  config/inspect/auth, COMMENT destrinchado e links segmentados dentro do
+  painel (PR #111) e matriz de CI Python 3.10–3.15. A master pede
+  `ultra-core>=0.9.1,<0.10`.
+- Não confunda "está na master" com "está no PyPI": quem instala do PyPI
+  não recebe as fatias acima até a próxima publicação. Para usar a master,
+  instale editável (ver [[Instalação]]).
+- Pendente de confirmação no aparelho real: toque em cada segmento de link
+  no iPhone/a-Shell e a autocorreção de caminho com o config antigo.
+  Vídeo foi testado com manifestos HLS sintéticos, nunca contra o CDN real
+  do Tidal.
 
-## Recursos
+## Páginas
 
-- Baixa álbuns, faixas, playlists e discografias de artistas. O áudio Hi-Res via DASH é remuxado para FLAC em Python, sem re-encode e sem FFmpeg obrigatório.
-- Mede/apresenta a qualidade real entregue por faixa, controla fallback, rede, filtros e formatação. Consulte [[Download e qualidade]] e [[Configuração]].
-- Retoma álbuns incompletos, deduplica pelo banco local e mantém fila de links para Atalhos do iOS.
-- Mantém catálogo local, sincroniza favoritos para o catálogo, verifica pastas, revisa bibliotecas e sincroniza pastas locais com playlists do Tidal. Não cria playlists na conta.
-- Grava tags, letras, capas e metadados; inclui comandos retroativos para letras e tags. Consulte [[Letras]] e [[Tags e capas]].
-- Oferece hooks opcionais para eventos, webhooks, ntfy e reescaneamento de servidores de música. Consulte [[Hooks e eventos]].
-- Funciona em iPhone/iPad com a-Shell, usando Documents ou uma pasta externa escolhida no app Arquivos. O projeto não sincroniza automaticamente com iCloud. Consulte [[iOS e a-Shell]] e [[Sincronização e backups]].
-- Testa destinos de áudio/vídeo antes do download, usa fallback runtime com aviso quando necessário e registra falhas de escrita durante a transferência sem declarar sucesso. Consulte [[Armazenamento e falhas de escrita]].
+- [[Instalação]] — por dispositivo (a-Shell, Termux, Windows, macOS,
+  Linux, Docker, editável), extras e atualização
+- [[Login]] — PKCE (Lossless/Hi-Res) × device (só AAC 320), token,
+  assistente inicial e primeiro download
+- [[Comandos]] — todos os subcomandos, aliases, flags globais e
+  específicas, códigos de saída
+- [[Configuração]] — `config.ini`, chaves, precedência, formatos de
+  nomes, perfis e ambiente
+- [[Qualidade-e-vídeo]] — qualidade real, níveis `-q`, remux, filtros,
+  vídeo HLS e Atmos
+- [[Armazenamento-e-falhas-de-escrita]] — destino, fallback por runtime,
+  staging e falhas locais de escrita
+- [[Biblioteca]] — catálogo local, scan, favoritos, duplicatas, revisão
+  e organização
+- [[Sincronização-e-backups]] — playlists, favoritos, iCloud e cópias
+  manuais (sem sincronização automática de nuvem)
+- [[Letras]] — fontes, sincronia, tradução, retroativo e `watch`
+- [[Tags-e-capas]] — tags, ReplayGain, capa Apple HQ e arquivos
+  auxiliares
+- [[Inspect]] — painéis, COMMENT destrinchado, links segmentados
+- [[Desempenho-e-paralelismo]] — workers, pipeline, segmentos, banda
+- [[Atalho-iOS-e-perfis]] — Atalho do iOS, fila e `--perfil`
+- [[Hooks-e-eventos]] — eventos, webhook, ntfy, rescan e segredos
+- [[Orquestrador-udl]] — comando único dos programas ultra
+- [[Canary]] — vigia da API sem conta
+- [[Python]] — compatibilidade 3.10–3.15
+- [[Limitações-e-suporte]] — limites, estado de validação e como
+  reportar problemas
+- [[Solução-de-problemas]] — diagnóstico e falhas comuns
+- [[Desenvolvimento]] — testes, organização do código e API v2
+  experimental
 
-## Navegação
+Projetos relacionados:
+[qobuz-dl-ultra](https://github.com/kaduvercosa/qobuz-dl-ultra) (compartilha
+formatos locais e o catálogo) e
+[ultra-core](https://github.com/kaduvercosa/ultra-core) (tags, letras,
+nomes e interface comuns).
 
-| Página | Conteúdo |
-|---|---|
-| [[Instalação]] | PyPI, extras opcionais, Docker e atualização |
-| [[Login e primeiros passos]] | OAuth, assistente inicial e primeiros comandos |
-| [[Comandos]] | subcomandos, opções globais e códigos de saída |
-| [[Download e qualidade]] | tiers, fallback, transporte, retomada e nomes |
-| [[Armazenamento e falhas de escrita]] | destinos, defaults por runtime, staging de áudio e falhas locais |
-| [[Configuração]] | `config.ini`, perfis, pastas e variáveis |
-| [[Biblioteca]] | catálogo, scan, favoritos, duplicatas e revisão |
-| [[Sincronização e backups]] | playlists, diretórios, iCloud e cópias manuais |
-| [[Letras]] | fontes, sincronia, tradução e retroativo |
-| [[Tags e capas]] | tags, ReplayGain, imagens e arquivos auxiliares |
-| [[Vídeos]] | HLS, saída, dependências e limitações |
-| [[iOS e a-Shell]] | instalação e Atalhos no iPhone/iPad |
-| [[Hooks e eventos]] | notificações, integrações e segurança |
-| [[Limitações e suporte]] | recursos ausentes e estado de validação |
-| [[Solução de problemas]] | diagnóstico e falhas comuns |
-| [[Desenvolvimento]] | arquitetura, testes e API v2 experimental |
-
-## Projetos relacionados
-
-- [qobuz-dl-ultra](https://github.com/kaduvercosa/qobuz-dl-ultra) compartilha formatos locais e o catálogo.
-- [ultra-core](https://github.com/kaduvercosa/ultra-core) fornece partes comuns de tags, letras, nomes e interface.
-- [README do repositório](https://github.com/kaduvercosa/tidal-dl-ultra#readme) descreve o conjunto de recursos.
+Fonte de verdade do código:
+[README](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/README.md),
+[CHANGELOG](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/CHANGELOG.md)
+e `docs/` do repositório. Esta wiki resume e organiza; em divergência,
+vale o repositório. Projeto independente, sem afiliação com o Tidal; use
+com a sua própria assinatura, para uso pessoal. Licença GPL-3.0.

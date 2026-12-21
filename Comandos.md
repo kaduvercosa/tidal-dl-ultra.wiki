@@ -1,90 +1,131 @@
 # Comandos
 
-Cada comando tem ajuda própria: `tidal-dl <comando> -h`. A tela inicial, também mostrada por `tidal-dl` sem argumentos, lista os comandos. Consulte [[Download e qualidade]] para flags de mídia, [[Configuração]] para chaves persistentes e [[Armazenamento e falhas de escrita]] para seleção de destino e erros locais.
+`tidal-dl` e `tdl` são o mesmo programa; `python3 -m tidal_dl` idem.
+Sem argumentos em terminal interativo: tela inicial (logo em
+`accent_color`, `v{versão}` em cinza logo abaixo) ou o assistente, se
+ainda não há config. URL solta também funciona: `tidal-dl <url-do-tidal>`.
+Detalhe de cada flag: `tidal-dl <comando> --help`.
 
-## Download e busca
-
-| Comando | Uso |
-|---|---|
-| `dl <URL ou .txt>` | Baixa álbum, faixa, playlist, artista ou vídeo; arquivo de texto aceita uma URL por linha. `--eps` inclui EPs/singles na discografia. |
-| `search [termo]` | Busca álbuns por padrão; `-t album|track|artist|playlist` escolhe tipo. Sem termo abre modo interativo. |
-| `interactive` (`i`, `fun`) | Pesquisa/explora favoritos e seleciona itens na interface. |
-| `lucky <termo>` | Baixa os primeiros resultados; `-t` escolhe tipo e `-n` quantidade (1–100). |
-| `retry [PASTA]` | Retoma faixas pendentes registradas por sentinelas de álbum. |
-| `fila` | Gerencia links pendentes; `fila baixar` os processa, ou use `dl [opções] @fila`. |
-| `import-playlist <arquivo ou URL>` | Casa faixas de arquivos ou links públicos suportados e baixa numa pasta local. |
-| `export-playlist <URL> --output ARQUIVO` | Salva manifesto JSON portátil, sem mídia nem credenciais. |
-| `sync-playlist <URL>` (`sp`) | Compara playlist Tidal e pasta local, baixando ausentes e movendo removidas para `_removidas/`. |
-| `sync-favorites` (`sf`) | Sincroniza favoritos com o catálogo local; download é opcional. |
-
-Na interface de busca, `--layout auto|cartao|compacto|tabela` escolhe a apresentação. `c` alterna o modo compacto; `o` muda a ordenação entre relevância, data, título, artista e qualidade. `n` inicia busca nova, `m` abre o menu e `b` abre o artista. A caixa de busca mantém histórico pelas setas ↑/↓.
-
-`--api-v2-download` é um opt-in experimental de `dl` para uma única faixa e requer acesso TIDAL `THIRD_PARTY`; o download padrão continua na API v1. Veja [[Desenvolvimento]].
-
-## Biblioteca e manutenção
+## Sessão e download
 
 | Comando | O que faz |
 |---|---|
-| `tags [PASTA]` | Atualiza tags/capas retroativamente. |
-| `lyrics [PASTA]` | Busca letras para arquivos locais. |
-| `inspect [ARQUIVO_OU_PASTA]` | Inspeciona tags, capa, letra e qualidade; inclui opções de auditoria/comparação. |
-| `duplicates [PASTA]` | Lista duplicatas; `--mover` move excedentes para `_duplicatas/`, sem apagar. |
-| `--find-duplicates [PASTA]` | Opção global que tenta agrupar por fingerprint Chromaprint; extra e `fpcalc` opcionais. |
-| `cleanup [PASTA]` | Simula limpeza de temporários/pastas vazias; `--apagar` aplica. |
-| `organize [PASTA]` | Reaplica formatos locais; use `--dry-run` e `--undo`. |
-| `scan`, `library`, `sync-db`, `artists`, `watch` | Catálogo, correspondência de pastas, restauração de IDs, revisão de artistas e letras automáticas. Veja [[Biblioteca]]. |
-| `stats` | Estatísticas; `--artistas` lista artistas e `--json` gera JSON. |
+| `login` / `login --device` | PKCE (Lossless/Hi-Res) / device (só AAC 320) — [[Login]] |
+| `logout` / `user` | apaga o token local / conta, país, plano, qualidade máxima (`--json`) |
+| `dl URL...` | faixa, álbum, playlist (+`.m3u8`), artista/discografia (`--eps`), vídeo; aceita arquivo `lista.txt` (uma URL por linha) e `@fila` |
+| `search [termo]` | busca paginada (`-t album\|track\|artist\|playlist`, `-l N` até 500); sem termo abre o interativo |
+| `interactive` (aliases `i`, `fun`) | seletor interativo completo (tabela/cartões, espaço marca, `c` compacto, `o` ordena, `n` nova pesquisa) |
+| `lucky -t album -n 3 termo` | baixa direto os primeiros resultados (`-n` 1–100) |
+| `retry [PASTA]` | repete só as faixas pendentes das pastas `[INCOMPLETE]` (qualidade/opções do config) |
+| `sync-favorites` | diff de favoritos × catálogo; `--download-new`, `--download-missing --limit N -y`, `--every 60` (contínuo/NAS) |
 
-`doctor` faz diagnóstico. `login`, `logout` e `user` gerenciam/consultam sessão. `config`/`cfg` oferecem `show`, `path`, `get`, `set`, `completar`, `preferencias`, `reset` e `perfis`. `update`/`upgrade` consulta o PyPI; `completion bash|zsh|fish` imprime script de autocompletar.
+Qualidades do download (`-q`): `0` AAC 96 · `1` AAC 320 · `2` FLAC
+16-bit/44,1 kHz · `3` Hi-Res legado · `4` Hi-Res Lossless (FLAC 24-bit,
+taxa por faixa). Ver [[Qualidade-e-vídeo]].
 
-## Opções globais
+Flags de desempenho: `--max-workers`/`--concurrency`,
+`--adaptive-workers`, `--no-pipeline`, `--segment-workers`,
+`--download-parts`, `--limit-rate`, `--delay` — ver
+[[Desempenho-e-paralelismo]]. Outras úteis: `-d PASTA`,
+`--video-directory`, `--video-quality low|medium|high`, `--dry-run`
+(lista sem gravar nada, nem hooks), `--tag-only`, `--no-db`,
+`--no-lyrics`/`--no-lyrics-fallback`, `--no-cover`/`--og-cover`,
+`--musicbrainz`, `--remux auto|python|ffmpeg|none`, `--since`/`--before`,
+`-b blacklist.txt`, `--filter-label`, `--progress-json`.
 
-`--perfil NOME` (`--profile`) seleciona conta/configuração isolada. `--quiet`, `-v`, `--no-color`, `--ui auto|compact|comfortable`, `--layout auto|cartao|compacto|tabela`, `--log-level` e `--proxy URL` são opções globais e podem aparecer antes ou depois do subcomando. `-r` abre o assistente de configuração; `-p` apaga somente o banco `tidal_dl.db`; `-sc` mostra a configuração.
+## Playlists
 
-## Opções comuns de download
-
-| Grupo | Opções principais |
+| Comando | O que faz |
 |---|---|
-| Qualidade | `-q 0..4`, `--no-fallback`, `--remux auto|python|ffmpeg|none`, `--video-quality low|medium|high` |
-| Destino e nomes | `-d`, `--video-directory`, `-ff`, `-tf`, `--no-sentinel` |
-| Execução | `--max-workers` (`--concurrency`), `--delay`, `--segment-workers`, `--download-parts`, `--no-pipeline`, `--adaptive-workers`, `--limit-rate` |
-| Controle | `--dry-run`, `--no-db`, `--no-progress`, `--progress-json`, `--verify-download`, `--check-storage`/`--no-check-storage` |
-| Seleção | `--since`, `--before`, `-b/--blacklist`, `--albums-only`, `--filter-label`, `--smart-discography`, `--playlist-as-albums`, `--no-m3u` |
-| Multi-disco | `--multiple-disc-prefix`, `--multiple-disc-one-dir`, `--multiple-disc-track-format`, `--continuous-track-numbers` |
-| Letras/capa | `--no-lyrics`, `--no-lyrics-fallback`, `--provedor`, `--lyrics-word-sync`, `--no-lrc-files`, `--no-embed-lyrics`, `-e`, `--embedded-art-size`, `--saved-art-size`, `--no-cover`, `--og-cover` |
-| Tags e material auxiliar | `--no-album-artist-tag`, `--no-album-title-tag`, `--no-track-artist-tag`, `--no-track-title-tag`, `--no-release-date-tag`, `--no-media-type-tag`, `--no-release-type-tag`, `--no-genre-tag`, `--no-track-number-tag`, `--no-track-total-tag`, `--no-disc-number-tag`, `--no-disc-total-tag`, `--no-composer-tag`, `--no-conductor-tag`, `--no-ensemble-tag`, `--no-work-tag`, `--no-credits-tag`, `--no-replaygain-tag`, `--no-album-url-tag`, `--no-explicit-tag`, `--no-copyright-tag`, `--no-label-tag`, `--no-upc-tag`, `--no-isrc-tag`, `--no-link-tags`, `--multi-tags`, `--musicbrainz`, `--no-credits`/`--with-credits` |
-| Integrações | `--events`, `--on-complete`, `--on-error`, `--on-finish`, `--webhook`, `--ntfy`, `--rescan` |
+| `sync-playlist URL` (alias `sp`) | pasta ⇄ playlist: baixa o que falta, move o que saiu para `_removidas/` (nada é apagado; `-y` não pergunta), reescreve o `.m3u8` |
+| `import-playlist ARQUIVO\|URL` (alias `ip`) | TXT/CSV/JSON exportados (incl. manifesto `ultra-playlist` do qobuz, matching por ISRC exato) ou link público ListenBrainz/Deezer/Tidal; `-n NOME`, `--auto`, `--dry-run` |
+| `export-playlist URL --output mix.ultra.json` | manifesto JSON `ultra-playlist` (título/artista/álbum/ISRC, sem áudio nem credenciais); não sobrescreve sem `--force` |
 
-Veja [[Download e qualidade]], [[Letras]], [[Tags e capas]] e [[Hooks e eventos]] para semântica e requisitos. Cada ajuda gerada pela CLI é a fonte atualizada de valores aceitos e argumentos específicos.
+Criar playlist na conta TIDAL não está disponível: o cliente da API só lê
+playlists/favoritos — o destino é sempre a pasta local `Playlist/<nome>`.
 
-## Códigos de saída
+## Biblioteca local e retroativos
 
-`0` indica sucesso; `1` indica falha operacional; `2` indica uso/configuração inválidos; `130` indica Ctrl+C. Em lote, um item com falha não necessariamente impede os próximos. `--atalho` tem exceção deliberada: depois de rodar e concluir, `dl --atalho` pode sair com 0 mesmo com itens falhos, pois o resumo informa os resultados. `update --check` retorna `10` quando há versão nova. Para Atalho e fila, veja [[iOS e a-Shell]].
+| Comando | O que faz |
+|---|---|
+| `scan PASTA` | casa pastas do disco com o catálogo (offline; `--dry-run`, `--json`) |
+| `library [missing\|history\|review\|reconcile\|reset-stuck\|unmark ID]` | status do `library.db`, favoritos não baixados, revisão local, sentinelas ⇄ catálogo |
+| `organize [PASTA]` | reaplica os formatos locais (`--dry-run`, `--undo`) |
+| `cleanup [PASTA]` | temporários abandonados e pastas vazias (simula por padrão; `--apagar`) |
+| `duplicates [PASTA]` | repetidas (`--por-isrc`, `--mover`/`--desfazer`, `--versoes`, `--historico`); nunca apaga |
+| `--find-duplicates [PASTA]` | idem por fingerprint Chromaprint (extra `duplicates` + `fpcalc`; sem eles degrada com aviso) |
+| `lyrics [DIR]` | letras retroativas sem baixar o áudio (`--dry-run`, `--resume`, `--undo`, `--force`, `--refazer-pausas`) |
+| `tags [DIR]` | tags/capas retroativas (`--tags-only`, `--covers-only`, `--multi-tags`, `--calcular-replaygain`, `--offline`, `--dry-run`, `--undo`); respeita `multi_value_tags`, nunca apaga valor com vazio |
+| `inspect [ARQUIVO_OU_PASTA]` | inspetor completo — [[Inspect]] |
+| `stats` | estatísticas do que você baixou (`--artistas`, `--json`) |
+| `artists` (alias `artist-review`) | artistas seguidos e lançamentos pendentes (`--modo sorteio`, checklist) |
+| `sync-db [PASTA]` | restaura no banco os IDs das tags da pasta |
+| `watch [PASTA]` | observa a pasta e injeta letras em arquivos novos (Ctrl+C para) |
 
-## Opções específicas por comando
+## Config, fila e sistema
+
+| Comando | O que faz |
+|---|---|
+| `config` / `config show` (alias `cfg`, atalho `-sc`) | mostra a configuração em painel (`--json` redige segredos) |
+| `config path` / `config get CHAVE` / `config set CHAVE VALOR` | caminho do `config.ini` / lê / grava validando (painel `OPÇÃO ALTERADA`) |
+| `config completar` / `config preferencias` / `config reset` (`-r`) / `config perfis` | completa chaves que faltam / menu guiado / assistente de novo / perfis de conta |
+| `fila adicionar\|listar\|nome\|repetir\|limpar\|baixar` | fila de links do Atalho do iOS — [[Atalho-iOS-e-perfis]] |
+| `doctor [--json]` | diagnóstico do ambiente/config/login (somente leitura, sem segredos) |
+| `completion bash\|zsh\|fish` | script de autocompletar do shell |
+| `update [--check] [-y]` | confere o PyPI e atualiza (manual; sem checagem em segundo plano) |
+| `-p` | apaga o banco de downloads já feitos (`tidal_dl.db`), sem mexer nos arquivos |
+
+## Flags globais, perfis e códigos de saída
+
+- Globais valem antes **e depois** do subcomando: `--quiet`,
+  `-v`/`--verbose`, `--no-color`, `--ui auto|compact|comfortable`,
+  `--layout auto|cartao|compacto|tabela`, `--log-level`, `--proxy URL`.
+- `--perfil NOME` separa contas/configs; `--atalho` é o modo Atalho do
+  iOS (banner, anel de progresso, fila) — [[Atalho-iOS-e-perfis]].
+- Hooks pós-download nos comandos que baixam: `--webhook URL`,
+  `--ntfy TOPICO`, `--rescan plex,jellyfin`, `--events ARQUIVO|-`,
+  `--on-complete`/`--on-error`/`--on-finish COMANDO` (detalhes em
+  `docs/EVENTOS_E_HOOKS.md` do repositório).
+- Códigos de saída: `0` deu certo · `1` algo falhou (inclusive playlist
+  vazia e cancelamento) · `2` uso/config inválidos · `130` Ctrl+C. Um
+  item que quebra no meio do lote conta como falha dele e os próximos
+  continuam.
+
+## Busca interativa, opções específicas e aliases
+
+Na interface de busca, `--layout auto|cartao|compacto|tabela` escolhe a
+apresentação. `c` alterna o modo compacto; `o` muda a ordenação entre
+relevância, data, título, artista e qualidade; `n` inicia busca nova,
+`m` abre o menu e `b` abre o artista. A caixa de busca mantém histórico
+pelas setas ↑/↓.
 
 | Comando | Controles adicionais |
 |---|---|
-| `dl` | `--tag-only` reaplica tags ao que já existe, sem baixar; `--eps`, `-b/--blacklist`, `--since`, `--before`; `--atalho` e `--atalho-json` para Execute Long Command; `--api-v2-download` experimental, faixa única. `--dry-run` não baixa nem grava e não dispara hooks. |
-| `search`, `interactive` | `-l/--limit` (paginação em blocos, máximo 500), `-sd/--sort-date`, `-sq/--skip-quality`; `search -t album|track|artist|playlist`. Sem termo em `search`, abre modo interativo. |
-| `lucky` | `-t/--type album|track|artist|playlist`, `-n/--number` (1–100). |
-| `sync-favorites` | `--download-new`, `--download-missing`, `--limit`, `--every MIN` (modo contínuo em primeiro plano), `--dry-run`, `-y/--yes`. |
-| `import-playlist` (`ip`) | `-n/--name`, `--auto` aceita automaticamente correspondências duvidosas (limiar atual >=60%), `--dry-run`. Não apaga mídia existente. |
-| `export-playlist` | `-o/--output` é obrigatório; `--force` sobrescreve arquivo JSON de saída existente. |
+| `dl` | `--tag-only` reaplica tags ao que já existe, sem baixar; `--eps`, `-b/--blacklist`, `--since`, `--before`; `--atalho`/`--atalho-json`; `--api-v2-download` experimental, faixa única ([[Desenvolvimento]]). `--dry-run` não baixa, não grava e não dispara hooks. |
+| `search`, `interactive` | `-l/--limit` (paginação em blocos, máximo 500), `-sd/--sort-date`, `-sq/--skip-quality`; `search -t album\|track\|artist\|playlist`. Sem termo em `search`, abre o modo interativo. |
+| `lucky` | `-t/--type album\|track\|artist\|playlist`, `-n/--number` (1–100). |
+| `sync-favorites` | `--download-new`, `--download-missing`, `--limit`, `--every MIN` (contínuo em primeiro plano), `--dry-run`, `-y/--yes`. |
+| `import-playlist` (`ip`) | `-n/--name`, `--auto` (limiar atual >=60%), `--dry-run`. Não apaga mídia existente. |
+| `export-playlist` | `-o/--output` obrigatório; `--force` sobrescreve o JSON de saída. |
 | `scan` (`library-scan`) | `--dry-run`, `--no-sentinel`, `--no-adopt`, `--no-review`, `--rescan`, `--max-depth`, `--fuzzy-threshold`, `--json ARQUIVO`. |
-| `library` (`lib`) | ações `status`, `missing`, `list`, `history`, `review`, `reconcile`, `reset-stuck`, `unmark`; `--limit`, `--fix`, `--dry-run`, `--json`, `--report`, `--duplicates`, `--catalog`. `--fix` altera catálogo. |
-| `artists` (`artist-review`) | `--modo alfabetica|sorteio`, `--sem-sincronizar`, `--json`, `--sincronizar-checklist [ARQUIVO]`, `--espelhar`, `--atualizar-seguidos` (último exige login). |
-| `lyrics` | `--force`, `--dry-run`, `--limit`, `--resume` ou `--incremental`, `--undo [ID]`, `--undo-list`, `--undo-force`, `--no-undo`, `--refazer-pausas`, `--watch`. |
-| `tags` | `--offline`, `--dry-run`, `--calcular-replaygain`, `--replaygain-tolerante`, `--limit`, `--tags-only`, `--covers-only`, `--both`, `--force-covers`, `--suggest-names`, `--report [ARQUIVO]` e controles retroativos listados acima. `--force-covers` pode trocar por outra edição validada; use com cautela. |
-| `organize` (`rename`) | `--show-files` com `--dry-run`, `--include-playlists`, `--no-undo`, `--undo [ID]`, `--undo-list`; sem `--no-undo`, journal guarda movimentos para reversão. |
+| `library` (`lib`) | ações `status`, `missing`, `list`, `history`, `review`, `reconcile`, `reset-stuck`, `unmark`; `--limit`, `--fix`, `--dry-run`, `--json`, `--report`, `--duplicates`, `--catalog`. `--fix` altera o catálogo. |
+| `artists` (`artist-review`) | `--modo alfabetica\|sorteio`, `--sem-sincronizar`, `--json`, `--sincronizar-checklist [ARQUIVO]`, `--espelhar`, `--atualizar-seguidos` (exige login). |
+| `lyrics` | `--force`, `--dry-run`, `--limit`, `--resume`/`--incremental`, `--undo [ID]`, `--undo-list`, `--undo-force`, `--no-undo`, `--refazer-pausas`, `--watch` — ver [[Letras]]. |
+| `tags` | `--offline`, `--dry-run`, `--calcular-replaygain`, `--replaygain-tolerante`, `--limit`, `--tags-only`, `--covers-only`, `--both`, `--force-covers`, `--suggest-names`, `--report [ARQUIVO]` — ver [[Tags-e-capas]]. |
+| `organize` (`rename`) | `--show-files` com `--dry-run`, `--include-playlists`, `--no-undo`, `--undo [ID]`, `--undo-list`; sem `--no-undo`, o journal guarda os movimentos. |
 | `duplicates` (`dups`) | opções mutuamente exclusivas `--mover`, `--desfazer`, `--historico`, `--versoes`; além de `--por-isrc`, `--json`. |
-| `cleanup` (`clean`) | `--apagar` aplica exclusão; `--idade HORAS` muda idade mínima dos temporários (padrão 24 h). |
-| `doctor` (`check`) | `--json`; `--fix` pode aplicar chmod 600 em config/token e criar pasta de downloads ausente, sem outras correções. |
+| `cleanup` (`clean`) | `--apagar` aplica a exclusão; `--idade HORAS` muda a idade mínima dos temporários (padrão 24 h). |
+| `doctor` (`check`) | `--json`; `--fix` pode aplicar chmod 600 em config/token e criar a pasta de downloads ausente, sem outras correções. |
 | `fila` | ações `adicionar`, `listar`, `nome`, `repetir`, `limpar`, `baixar`; só `baixar` aceita opções de rede. Qualidade e pasta entram como `dl [opções] @fila`. |
-| `config` (`cfg`) | `show`, `path`, `get`, `set`, `completar`, `reset`, `perfis`, `preferencias`; `set --nova` cria chave fora da tabela; `reset -y` pula confirmação. |
-| `update` (`upgrade`) | `--check` só consulta (código 10 se houver versão); `-y/--yes`; `--json`. |
-| `watch` / `sync-db` | aceitam pasta opcional; como opções globais, `--watch [PASTA]` observa novos arquivos e `--sync-db [PASTA]` restaura IDs no banco. |
+| `config` (`cfg`) | `show`, `path`, `get`, `set`, `completar`, `reset`, `perfis`, `preferencias`; `set --nova` cria chave fora da tabela; `reset -y` pula a confirmação. |
+| `update` (`upgrade`) | `--check` só consulta (código 10 se houver versão nova); `-y/--yes`; `--json`. |
+| `watch` / `sync-db` | aceitam pasta opcional; como opções globais, `--watch [PASTA]` observa arquivos novos e `--sync-db [PASTA]` restaura IDs no banco. |
 
-Aliases adicionais: `user` também é `me`, `auth`, `account`, `profile` e `info`; `doctor` também é `check`; `sync-favorites` também é `sf`; `sync-playlist` também é `sp`; `import-playlist` também é `ip`; `interactive` também é `i`/`fun`; `duplicates` também é `dups`; `organize` também é `rename`; `cleanup` também é `clean`; `update` também é `upgrade`; `config` também é `cfg`.
-
-`-r/--reset` reabre o assistente de configuração e pode regravar `config.ini`; confirme antes se há ajustes que deseja preservar. `-p/--purge` apaga apenas `tidal_dl.db`, não a mídia nem `library.db`. A referência acima resume opções; `tidal-dl <comando> --help` é a fonte final para a versão instalada.
+Aliases adicionais: `user` também é `me`, `auth`, `account`, `profile` e
+`info`; `sync-favorites` também é `sf`; `sync-playlist` também é `sp`.
+`-r/--reset` reabre o assistente e pode regravar o `config.ini`; confirme
+antes se há ajustes a preservar. `-p/--purge` apaga apenas `tidal_dl.db`,
+não a mídia nem o `library.db`. Hooks e eventos estão em
+[[Hooks-e-eventos]]; biblioteca e sincronização, em [[Biblioteca]] e
+[[Sincronização-e-backups]]. `tidal-dl <comando> --help` é a fonte final
+para a versão instalada.
