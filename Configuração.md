@@ -140,3 +140,14 @@ gera erro, nunca cai silenciosamente no perfil padrão — detalhes em
 não altera segredos de hooks; `config get` os mascara. O token é
 sensível: proteja `credentials.json`, `config.ini` e as variáveis de
 ambiente ([[Login]]).
+
+## Novidades da 0.5.11
+
+- **Pasta só com o artista principal:** o nome da pasta usa só o
+  artista principal (sem vários artistas separados por vírgula); tags
+  e créditos continuam completos. Pastas antigas são reorganizadas
+  pelo modo retroativo `organize` (ver [[Biblioteca]]).
+- `animated_cover=false` (padrão): capa animada/canvas opt-in — ver
+  [[Tags-e-capas]].
+- `lyrics_auto_translation=false` (padrão): tradução automática de
+  letras opt-in — ver [[Letras]].

@@ -69,7 +69,7 @@ local, sem API e sem alterar arquivos por padrão; opções incluem
 | `duplicates [PASTA]` | Lista por ISRC/histórico/versões; `--mover` move excedentes para `_duplicatas/`, nunca apaga; `--desfazer` reverte a operação registrada. |
 | `--find-duplicates [PASTA]` | Opção global: tenta agrupar por fingerprint Chromaprint/AcoustID. Precisa do extra `duplicates` e do executável externo `fpcalc`; sem isso usa outros critérios, com aviso. |
 | `cleanup [PASTA]` | Procura temporários abandonados e pastas vazias; simula por padrão. `--apagar` aplica exclusões; `--idade HORAS` muda a idade mínima dos temporários (padrão 24 h). |
-| `organize [PASTA]` | Reaplica `folder_format`/`track_format` sem rede e sem sobrescrever destinos. `--dry-run` simula; `--undo` reverte movimentos registrados. Não substitui backup dos arquivos. |
+| `organize [PASTA]` | Reaplica `folder_format`/`track_format` sem rede e sem sobrescrever destinos — incluindo reorganizar pastas antigas para o desenho atual (ex.: pasta só com o artista principal, desde a 0.5.11). `--dry-run` simula; `--undo` reverte movimentos registrados. Não substitui backup dos arquivos. |
 | `inspect [ARQ_OU_PASTA]` | `--resumo`, `--auditar`, `--completo`, `--comparar`, `--abrir`, `--json`; parte espectral requer `numpy`, verificação integral usa FFmpeg — ver [[Inspect]]. |
 | `stats` | Estatísticas locais; `--artistas` e `--json`. |
 

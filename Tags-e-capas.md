@@ -24,7 +24,10 @@ chaves `no_*_tag` e `no_link_tags` em [[Configuração]].
 
 Letras sincronizadas e planas, seus campos de origem/idioma e o `.lrc`
 estão em [[Letras]]. Por padrão, a capa é salva ao lado do áudio como
-`cover.jpg`; embutir a imagem usa `embed_art`/`-e`. `embedded_art_size` e
+`cover.jpg` — que, se já existir (capa personalizada, inclusive variante
+de caixa como `Cover.JPG`), nunca é sobrescrito, e falha de escrita na
+capa solta vira aviso sem derrubar o download; embutir a imagem usa
+`embed_art`/`-e`. `embedded_art_size` e
 `saved_art_size` aceitam pixels, `max` ou `org`. `--no-cover` não cria o
 arquivo externo; `--no-embed-lyrics` não afeta a imagem. `--og-cover`
 habilita a pesquisa Apple HQ (abaixo).
@@ -93,3 +96,19 @@ Downloads podem criar relatório `.report.json`/`report.html` e o índice
 `collection_index.jsonl` ao lado do banco. Diretórios e nomes estão em
 [[Configuração]]. Para reversão e riscos de organização, veja
 [[Biblioteca]] e [[Sincronização-e-backups]].
+
+## Capa animada / canvas (opt-in, desde a 0.5.11)
+
+Desligada por padrão (`animated_cover=false`; ligue com
+`animated_cover=true`, `--animated-cover` ou no assistente, cujo padrão
+é Não). Ligada, quando o álbum traz `videoCover` no Tidal, o vídeo
+curto em loop é baixado como `canvas.mp4` ao lado das músicas, **uma
+vez por álbum** (playlist como álbuns agrupa por álbum; faixa avulsa
+grava na pasta dela), com aviso único
+`CAPA ANIMADA: canvas.mp4 (uma vez no álbum)`. `cover.jpg` e a capa
+embutida continuam intactas, arquivo existente nunca é sobrescrito,
+sem canvas nada extra acontece e falha vira aviso sem derrubar as
+músicas; player sem suporte ignora o arquivo. Playlist comum (pasta
+única) não grava, para o `canvas.mp4` de álbuns diferentes não colidir
+no mesmo nome. Pendência honesta: ainda sem validação em álbum real
+com `videoCover` no iPhone/a-Shell.

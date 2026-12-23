@@ -24,26 +24,27 @@ macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
 
 ## Estado: master × PyPI (honesto)
 
-- **PyPI: 0.5.8.5** (2026-12-19), que pede `ultra-core>=0.8.2,<0.9`.
-- **`master` (commit `4118930`, 2026-12-21) ainda é 0.5.8.5 no
-  `__version__`**, com uma seção `[Unreleased]` grande por cima: pool com
-  backpressure e pipeline rede/pós, desempenho/HLS em janela paralela
-  (PR #109) e a segunda fatia de desempenho (PR #113: executores
-  dedicados, janela DASH/HLS com orçamento de bytes, capa por tipo
-  reutilizada por álbum com aviso único na tela, pré-checagem de
-  já-existe, prefetch do próximo álbum e gravações em lote), canary sem
-  conta (PR #108), autocorreção de caminho de container iOS antigo,
-  `accent_color` por nome, paridade visual de config/inspect/auth,
-  COMMENT destrinchado e links segmentados dentro do painel (PR #111) e
-  matriz de CI Python 3.10–3.15. A master pede
-  `ultra-core>=0.9.1,<0.10`.
-- Não confunda "está na master" com "está no PyPI": quem instala do PyPI
-  não recebe as fatias acima até a próxima publicação. Para usar a master,
-  instale editável (ver [[Instalação]]).
-- Pendente de confirmação no aparelho real: toque em cada segmento de link
-  no iPhone/a-Shell e a autocorreção de caminho com o config antigo.
-  Vídeo foi testado com manifestos HLS sintéticos, nunca contra o CDN real
-  do Tidal.
+- **PyPI: 0.5.11** (2026-12-22; release `v0.5.11`), que pede
+  `ultra-core>=0.9.1,<0.10` (o ultra-core atual do PyPI é a **0.9.4**).
+  É a versão publicada atual: reúne o que estava na master depois da
+  0.5.9/0.5.10, incluindo cross-platform Windows/macOS/Termux,
+  `--so-videos`/`--sem-videos` com vídeo TS sempre em MP4 sem ffmpeg,
+  login com QR (`segno`) em tela larga, tradução automática de letras
+  opt-in (desligada por padrão), capa animada/canvas opt-in
+  (`animated_cover=false`), pasta só com o artista principal (com
+  `organize` retroativo reorganizando os existentes), capa reutilizada
+  com aviso único, COMMENT destrinchado com links dentro do painel,
+  qualidade real do conteúdo e Python 3.10–3.15.
+- **`master` está na 0.5.11** (merge do PR #135), alinhada com o PyPI;
+  fatias futuras entram primeiro na master e só chegam ao PyPI na
+  próxima publicação — não confunda "está na master" com "está no
+  PyPI". Para usar a master, instale editável (ver [[Instalação]]).
+- Pendências honestas: o rótulo DESTINO ainda precisa do ajuste visual
+  para mostrar a pasta base; validação contra conta real e no
+  iPhone/a-Shell (e em Windows/macOS/Termux reais, hoje provados nos
+  runners do CI) continua pendente; e a capa animada ainda não foi
+  validada em álbum real com `videoCover`. O `--so-videos` foi
+  confirmado no aparelho: baixou só os vídeos, em MP4.
 
 ## Páginas
 
@@ -76,6 +77,8 @@ macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
 - [[Limitações-e-suporte]] — limites, estado de validação e como
   reportar problemas
 - [[Solução-de-problemas]] — diagnóstico e falhas comuns
+- [[Cross-platform]] — Windows, macOS, Linux, iOS/a-Shell e Termux:
+  pastas nativas e diferenças por sistema
 - [[Desenvolvimento]] — testes, organização do código e API v2
   experimental
 

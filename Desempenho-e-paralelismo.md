@@ -52,8 +52,8 @@ Mudanças de desempenho entram por fatia validada (medição offline antes/depoi
 - `--progress-json` emite o progresso em JSON (uma linha por evento),
   para scripts.
 
-> Estado: o desenho acima está na `master` (PR #109, PR #113 e anteriores da
-> seção `[Unreleased]`), ainda não publicado no PyPI (0.5.8.5). Medição
+> Estado: o desenho acima foi publicado na **0.5.9** (2026-12-21; PR #109,
+> PR #113). Medição
 > em rede real/conta real e no iPhone continua pendente — os números do
 > benchmark são teto com latência simulada.
 

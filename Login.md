@@ -28,6 +28,13 @@ tidal-dl logout           # apaga o token salvo neste aparelho
 - A URL de login (PKCE/dispositivo) sai no painel `LINKS`, clicável como
   um link só mesmo quebrando visualmente dentro do retângulo; sem
   cor/TTY, sai inteira numa linha, copiável (ver [[Inspect]]).
+- **QR no login (desde a 0.5.11):** em tela larga, o login por código
+  de dispositivo mostra um QR code (gerado com `segno`, Python puro)
+  com o endereço e o código em texto abaixo, para apontar a câmera do
+  celular; em tela estreita (iPhone/a-Shell) mostra só o endereço
+  clicável e o código, sem QR. O QR é só um atalho visual para o mesmo
+  endereço/código — nada muda no tipo de token (device continua só
+  AAC 320; Lossless/Hi-Res é PKCE).
 
 ## Onde fica o token
 

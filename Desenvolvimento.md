@@ -15,8 +15,13 @@ checagens completas de qualidade, instale `pip install -e ".[dev-full]"`;
 o extra inclui pytest, Ruff, mypy e Vulture. Os testes usam
 clientes/servidores falsos e não acessam a rede real. Os testes de API v2
 e de vídeos também usam fixtures sintéticas. Consulte os workflows
-`.github/workflows/` para os comandos de CI e [[Python]] para a matriz
-3.10–3.15 e as regras de lint/tipos. Instalação editável (master) está em
+`.github/workflows/` para os comandos de CI (Linux Python 3.10–3.15 no
+`tests.yml`; Windows Python 3.10/3.13 no
+`tests-crossplatform.yml` em PR/push, e macOS **só semanal/manual**
+(os jobs macOS saíram do CI de PR em 2026-12-22, pois ficavam na fila
+do GitHub e cancelavam sem rodar), com modelo sincronizado em
+`docs/ci-colavel/`) e [[Python]] para a matriz e as
+regras de lint/tipos. Instalação editável (master) está em
 [[Instalação]]; o vigia sem conta, em [[Canary]].
 
 ## Organização do código

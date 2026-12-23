@@ -56,13 +56,25 @@ sem fonte confiável, a qualidade sai como desconhecida, nunca inventada.
   autenticada), não é DRM como Widevine/FairPlay; exige o extra `video`
   (cryptography) — sem ele, vídeo criptografado avisa e não derruba o
   álbum.
-- Remux para `.mp4` via ffmpeg quando disponível; sem ffmpeg (ou
-  `remux=none`), fica um `.ts` e o terminal avisa claramente. MP4 recebe
-  título/artista/álbum/data/capa/`TIDALVIDEOID`; em MPEG-TS, as mesmas
-  informações vão num sidecar JSON ao lado do vídeo.
-- **Honestidade:** o download de vídeo foi implementado e testado com
-  manifestos HLS sintéticos (inclusive segmentos criptografados), mas
-  nunca contra o CDN real do Tidal. Se algo não bater, avise no
+- Vídeo TS **sempre vira `.mp4`**, independente de ffmpeg e do
+  `--remux` (que é do FLAC): remux em Python puro (H.264 + AAC, sem
+  re-encode, funciona no a-Shell), ffmpeg só como plano B; sem conversão
+  possível, o item falha em vez de entregar `.ts` ou um MP4 mudo:
+  áudio fora de AAC-ADTS (ex.: AAC-LATM, AC-3) faz o remux Python
+  falhar p/ o ffmpeg e, sem ele, o item falha. MP4 recebe
+  título/artista/álbum/data/capa/`TIDALVIDEOID` nas tags.
+- `--so-videos`: em álbum, playlist e artista, baixa só os vídeos e
+  ignora as músicas, sem tocar a pasta nem a sentinela de áudio —
+  álbum parcial continua com as pendências p/ o `tidal-dl retry`, e o
+  álbum não é marcado completo. A flag não existe no
+  `sync-favorites`, que sempre baixa o álbum de áudio completo.
+  Clipe repetido na playlist/álbum baixa uma vez só e o resultado é
+  reaproveitado nas posições repetidas.
+- `--sem-videos`: o inverso — baixa só as músicas e ignora os vídeos do
+  álbum/playlist/artista (junto com `--so-videos` é erro claro).
+- **Honestidade:** o `--so-videos` foi confirmado no aparelho real
+  (baixou só os vídeos, em MP4); o restante do caminho de vídeo foi
+  testado com manifestos HLS sintéticos. Se algo não bater, avise no
   repositório.
 
 ## Retomada e marcadores

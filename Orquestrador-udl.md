@@ -20,9 +20,7 @@ comandos e flags ao programa certo.
   home com logo `ULTRA`/`CORE` em `accent_color` e a versão do ultra-core
   em cinza logo abaixo, no desenho dos programas (mergeado na master do
   ultra-core, PR #31).
-- **Estado honesto:** o `udl` está mergeado na master do ultra-core, que ainda
-  está na versão **0.9.1** — ou seja, o `udl` **não foi publicado** e só
-  aparece com ultra-core editável (ou em publicação futura). Não prometa `udl` a quem instalou só
-  o PyPI; e o tidal do PyPI (0.5.8.5) nem aceita o ultra-core 0.9.1
-  (pede `<0.9`) — para usar os dois da master, instale os dois editáveis
+- **Estado honesto:** o ultra-core do PyPI é a **0.9.4**; o tidal do PyPI (**0.5.11**) pede
+  `ultra-core>=0.9.1,<0.10`, então os dois publicados combinam. Para usar
+  as fatias da master dos dois, instale os dois editáveis
   (ver [[Instalação]]).

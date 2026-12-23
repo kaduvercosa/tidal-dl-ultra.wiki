@@ -17,9 +17,19 @@ estado master × PyPI está na [[Home]].
   cria subprocessos para hooks de comando ([[Hooks-e-eventos]]). Os hooks
   HTTP podem ser usados com rede, conforme o serviço. Limites e
   instabilidade do iOS são externos ao cliente.
-- O download de vídeo é implementado com parser/fixtures sintéticos, mas
-  não foi validado contra o CDN real. A compatibilidade com futuros
-  manifestos/criptação do serviço não é garantida ([[Qualidade-e-vídeo]]).
+- O `--so-videos` foi confirmado no aparelho real (só os vídeos, em
+  MP4); o restante do caminho de vídeo usa parser/fixtures sintéticos.
+  A compatibilidade com futuros manifestos/criptação do serviço não é
+  garantida ([[Qualidade-e-vídeo]]).
+- Windows/macOS são provados nos runners do CI
+  (`tests-crossplatform.yml`; macOS só semanal/manual, fora do CI de
+  PR) e o Termux por simulação em teste; uso em aparelho
+  Windows/macOS/Termux real e validação contra conta real/iPhone
+  continuam pendentes de confirmação.
+- A capa animada opt-in (`animated_cover`, ver [[Tags-e-capas]]) ainda
+  não foi validada em álbum real com `videoCover`.
+- O rótulo DESTINO do terminal ainda precisa do ajuste visual para
+  mostrar a pasta base (pendência visual conhecida na 0.5.11).
 
 ## APIs, conta e conteúdo
 

@@ -33,9 +33,10 @@ Atalho, cada URL do painel LINKS sai **inteira numa linha só, fora do
 retângulo**, pronta para copiar (sem clique OSC 8 para compensar a
 quebra, copiar a versão segmentada pegaria só um pedaço).
 
-> Estado: COMMENT destrinchado e links segmentados estão na `master`
-> (PR #111), ainda não publicados no PyPI (0.5.8.5). A confirmação do
-> toque em cada segmento no iPhone/a-Shell real continua pendente.
+> Estado: COMMENT destrinchado e links segmentados foram publicados na
+> **0.5.9** (2026-12-21; PR #111) e o COMMENT legado de MP3
+> destrinchado (PR #119) entrou na **0.5.11** publicada. A confirmação
+> do toque em cada segmento no iPhone/a-Shell real continua pendente.
 
 ## Opções
 

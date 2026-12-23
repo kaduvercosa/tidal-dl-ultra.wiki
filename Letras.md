@@ -39,6 +39,14 @@ continua alternativa se não houver versão sincronizada, exceto com
 cascata/provedor externo. As chaves estão em [[Configuração]] e as flags
 em [[Comandos]].
 
+## Tradução automática (opt-in, desde a 0.5.11)
+
+Desligada por padrão (`lyrics_auto_translation=false`). Ligada, quando
+nenhum provedor entrega tradução humana, o programa traduz a letra
+vencedora via Google (web) e marca no COMMENT que é **tradução
+automática**; tradução humana de qualquer provedor sempre vence e o
+Google só entra sem ela. Não há romanização embutida.
+
 ## Atualizar arquivos existentes
 
 ```sh

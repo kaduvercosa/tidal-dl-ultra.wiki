@@ -27,7 +27,11 @@ Flags de desempenho: `--max-workers`/`--concurrency`,
 `--adaptive-workers`, `--no-pipeline`, `--segment-workers`,
 `--download-parts`, `--limit-rate`, `--delay` — ver
 [[Desempenho-e-paralelismo]]. Outras úteis: `-d PASTA`,
-`--video-directory`, `--video-quality low|medium|high`, `--dry-run`
+`--video-directory`, `--video-quality low|medium|high`, `--so-videos`
+(só os vídeos do álbum/playlist/artista, ignora as músicas e não toca a
+pasta/sentinela de áudio; não existe no `sync-favorites`),
+`--sem-videos` (só as músicas), `--abrir-pasta` (abre o destino ao
+terminar; iOS avisa sem rota), `--notificar`, `--dry-run`
 (lista sem gravar nada, nem hooks), `--tag-only`, `--no-db`,
 `--no-lyrics`/`--no-lyrics-fallback`, `--no-cover`/`--og-cover`,
 `--musicbrainz`, `--remux auto|python|ffmpeg|none`, `--since`/`--before`,
@@ -70,8 +74,9 @@ playlists/favoritos — o destino é sempre a pasta local `Playlist/<nome>`.
 | `config path` / `config get CHAVE` / `config set CHAVE VALOR` | caminho do `config.ini` / lê / grava validando (painel `OPÇÃO ALTERADA`) |
 | `config completar` / `config preferencias` / `config reset` (`-r`) / `config perfis` | completa chaves que faltam / menu guiado / assistente de novo / perfis de conta |
 | `fila adicionar\|listar\|nome\|repetir\|limpar\|baixar` | fila de links do Atalho do iOS — [[Atalho-iOS-e-perfis]] |
-| `doctor [--json]` | diagnóstico do ambiente/config/login (somente leitura, sem segredos) |
-| `completion bash\|zsh\|fish` | script de autocompletar do shell |
+| `doctor [--json] [--completo]` | diagnóstico do ambiente/config/login (somente leitura, sem segredos); `--completo` soma dispositivo, pastas nativas, terminal e fila |
+| `config backup` / `config exportar` | cópia/exportação do config sem segredos (nunca sobrescreve) |
+| `completion bash\|zsh\|fish\|powershell` | script de autocompletar do shell |
 | `update [--check] [-y]` | confere o PyPI e atualiza (manual; sem checagem em segundo plano) |
 | `-p` | apaga o banco de downloads já feitos (`tidal_dl.db`), sem mexer nos arquivos |
 

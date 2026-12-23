@@ -19,6 +19,7 @@
 - [[Python]]
 - [[Limitações-e-suporte]]
 - [[Solução-de-problemas]]
+- [[Cross-platform]]
 - [[Desenvolvimento]]
 
 **Links**

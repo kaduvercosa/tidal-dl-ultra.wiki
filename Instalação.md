@@ -2,32 +2,32 @@
 
 Requisito comum: Python **3.10 a 3.15** (ver [[Python]]). Dependências
 obrigatórias são Python puro (`ultra-core`, `httpx`, `mutagen`,
-`colorama`, `prompt_toolkit`, `tqdm`); extras compilados são opcionais e
+`colorama`, `prompt_toolkit`, `tqdm`, `segno`, `packaging`); extras compilados são opcionais e
 degradam com aviso. Sem ffmpeg tudo funciona (remux FLAC é interno;
 ffmpeg é plano B e serve ao `inspect --completo`/ReplayGain local).
 
-> **Master × PyPI:** o PyPI tem a **0.5.8.5** (`ultra-core<0.9`); a
-> `master` pede `ultra-core>=0.9.1,<0.10` e acumula fatias não publicadas.
-> Se outro programa ultra editável subiu o ultra-core para 0.9.1 no mesmo
-> ambiente, instale o tidal também editável (abaixo) ou aguarde a
-> publicação — misturar publicado antigo com núcleo novo quebra.
+> **Master × PyPI:** o PyPI tem a **0.5.11** (2026-12-22), que pede
+> `ultra-core>=0.9.1,<0.10` (ultra-core atual: 0.9.4); a `master`
+> está alinhada na mesma versão. Cross-platform, `--so-videos`/MP4,
+> QR de login, tradução automática opt-in, canvas opt-in e pasta só
+> com artista principal já estão no pacote publicado (ver [[Home]]).
 
 ## iPhone/iPad — a-Shell
 
-Do PyPI (0.5.8.5, que pede `ultra-core>=0.8.2,<0.9`):
+Do PyPI (0.5.11, que pede `ultra-core>=0.9.1,<0.10`):
 
 ```sh
-pip install "ultra-core>=0.8.2,<0.9" httpx mutagen colorama prompt_toolkit tqdm
+pip install "ultra-core>=0.9.1,<0.10" "httpx[http2,socks]" mutagen colorama prompt_toolkit tqdm segno packaging
 pip install tidal-dl-ultra
 export TIDAL_DL_IOS_HOME="$HOME/Documents"   # opcional: o a-Shell é detectado sozinho
 python3 -m tidal_dl               # tela inicial / assistente
 python3 -m tidal_dl login
 ```
 
-Da master (editável, que pede `ultra-core>=0.9.1,<0.10`): instale primeiro
-o ultra-core da master e depois o tidal da pasta do projeto —
+Da master (editável, mesmo pin `ultra-core>=0.9.1,<0.10`): instale
+primeiro o ultra-core da master e depois o tidal da pasta do projeto —
 `pip install -e ../ultra-core` e `pip install -e .` (ver "Editável"
-abaixo). Não misture o tidal do PyPI com o ultra-core 0.9.1.
+abaixo).
 
 - Se `tidal-dl` não existir no PATH do a-Shell (`login: command not
   found`), use `python3 -m tidal_dl ...` ou crie o atalho
