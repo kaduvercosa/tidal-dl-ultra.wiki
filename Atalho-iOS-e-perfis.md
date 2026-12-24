@@ -4,10 +4,15 @@
 
 Com `--atalho`, o download roda no **Execute Long Command** do a-Shell e
 avisa cada etapa no banner do iOS (barra de progresso e Dynamic Island,
-anel que anda dentro da faixa), com terminal silencioso, resumo em texto
-puro para a notificação (`--atalho-json` acrescenta a linha JSON), vigia
-contra travamento e banner desde o primeiro segundo. Passo a passo
-completo: `docs/IOS_ATALHO.md` no repositório.
+anel que anda dentro da faixa), com terminal silencioso, vigia contra
+travamento e banner desde o primeiro segundo. Na `master` (ainda não
+lançado; PyPI segue 0.5.11), o resultado devolvido ao Atalho é **só o
+resumo total da fila, em texto puro** — sem barra tqdm/progresso, log,
+caixa, ANSI, JSON ou aviso intermediário; aviso relevante vai dobrado
+no bloco `[ AVISOS ]` do próprio resumo e, durante a execução, só o
+banner do Long Command avisa (inclusive a espera longa do aviso de
+demora, em tela de até 32 caracteres com tentativa e prazo). Passo a
+passo completo: `docs/IOS_ATALHO.md` no repositório.
 
 ```sh
 # No Atalho, em "Execute Long Command" (todos os links num comando só):
@@ -97,8 +102,9 @@ Na `master` (ainda não no PyPI; a 0.5.11 tem fila por
 programa/perfil), a fila é **única e compartilhada** entre `udl`,
 Qobuz e Tidal: qualquer porta aceita link dos dois serviços,
 `tidal-dl adicionar` confirma com o nome do conteúdo, `retry` baixa
-só o que faltou/falhou, o resultado volta só em texto puro e o
-banner cabe em telas de até **32 caracteres** (rotação de 2,5 s,
-progresso como tela principal, parcial como estado próprio com nome
-e motivo). Perfil não cria fila separada: vai gravado no item.
-Detalhes em [[Fila-única]].
+só o que faltou/falhou, o resultado devolvido é **só o resumo total
+da fila em texto puro** e o banner cabe em telas de até **32
+caracteres** (rotação de 2,5 s, progresso como tela principal,
+parcial como estado próprio com nome e motivo). Perfil não cria fila
+separada: vai gravado no item (as seções acima de fila por perfil
+descrevem a 0.5.11 publicada). Detalhes em [[Fila-única]].

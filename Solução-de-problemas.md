@@ -3,6 +3,17 @@
 Diagnóstico geral primeiro: `tidal-dl doctor` (somente leitura, sem
 segredos; `--json` para scripts).
 
+- **Parece travado / demorando sem dizer nada** → na `master` (ainda
+  não lançado; PyPI segue 0.5.11) nenhuma espera possível fica muda:
+  linha viva aos 5 s com operação, serviço/item, tempo decorrido,
+  tentativa e motivo; espera conhecida de 4 s ou mais (Retry-After/429,
+  cooldown, pausa) avisa de imediato com contagem regressiva; linha
+  permanente `[!]` aos 30 s e depois no máximo uma por minuto, com
+  resumo das esperas longas no fim. Se nada aparece, confira
+  `TIDAL_DL_DEMORA` (`off` desliga; `quiet` cala até 60 s) e `--quiet`.
+  Nunca aparece token nem URL com query na linha. Ver [[Home]] e
+  [[Configuração]].
+
 - **"Você não está logado"** → `tidal-dl login` (PKCE). Ver [[Login]].
 - **Só baixa AAC** → você entrou com `--device` (só AAC 320); refaça o
   login PKCE e confira `tidal-dl user` (plano e qualidade máxima).

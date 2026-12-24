@@ -88,7 +88,9 @@ eventos e assinatura: `docs/EVENTOS_E_HOOKS.md` no repositório.
 Prefixo `TIDAL_DL_` (os dois programas ultra leem os mesmos sufixos):
 `_PROFILE`, `_IOS_HOME`, `_PROXY`, `_DISABLE_KEYRING` (`1`/`0`, vence o
 config), `_BOX`/`_BOX_WIDTH`, `_FILA_DIR`/`_FILA_REDE`,
-`_STARTUP_TIMING`, `_MXM_TRADUCAO`/`_MXM_ISRC`, `_<CHAVE>` de hooks (ex.:
+`_STARTUP_TIMING`, `_DEMORA` (`off|quiet|json`: desliga/ajusta o aviso
+de demora da master, ainda não lançado — ver [[Home]]),
+`_MXM_TRADUCAO`/`_MXM_ISRC`, `_<CHAVE>` de hooks (ex.:
 `TIDAL_DL_WEBHOOK_URL`) e as de cliente OAuth (`TIDAL_DL_CLIENT_ID`,
 `..._SECRET` e os `_PKCE` — ver [[Login]]). Sem prefixo: `CONFIG_DIR`,
 `HTTPS_PROXY`/`ALL_PROXY`.

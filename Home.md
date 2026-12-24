@@ -36,7 +36,7 @@ macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
   com aviso único, COMMENT destrinchado com links dentro do painel,
   qualidade real do conteúdo e Python 3.10–3.15.
 - **`master` declara 0.5.11, mas já tem código novo não lançado**
-  (conferido em 2026-12-24, head `f85ce08`; quem instala do PyPI
+  (conferido em 2026-12-24, head `19b31d4`; quem instala do PyPI
   continua na 0.5.11 acima): **fila única compartilhada**
   `udl`/Qobuz/Tidal com `tidal-dl adicionar`, `retry` baixando só o
   que faltou/falhou e Atalho em telas de até 32 caracteres
@@ -46,7 +46,19 @@ macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
   ([[Tags-retroativas]]); **COMMENT com categorias e endereço
   fixo**; `organize` levando relacionados e removendo pasta vazia;
   desempenho dos outros modos; `inspect` degradando com numpy
-  incompatível; nome do conteúdo por qualquer porta. Não confunda
+  incompatível; nome do conteúdo por qualquer porta; **aviso de
+  demora** (nenhuma espera possível fica muda: linha viva aos 5 s,
+  espera conhecida de 4 s ou mais avisa de imediato, linha permanente
+  `[!]` aos 30 s e depois no máximo uma por minuto, com operação,
+  serviço/item, tempo, tentativa e motivo, nunca token nem URL com
+  query; `TIDAL_DL_DEMORA=off|quiet|json` desliga/ajusta); **Atalho
+  devolvendo só o resumo total da fila em texto puro** (sem barra,
+  log, caixa, ANSI ou aviso intermediário — aviso relevante vai
+  dobrado no resumo; durante a execução só o banner do Long Command
+  avisa); e, no CI, **Ruff unificado** num só `ruff.yml`
+  (conferir/corrigir), `actions/checkout@v7`, labels do Dependabot
+  (`dependencies`, `github-actions`, `python`) e isolamento do vigia
+  de demora entre testes. Não confunda
   "está na master" com "está no PyPI". Para usar a master, instale
   editável (ver [[Instalação]]).
 - Pendências honestas: o rótulo DESTINO ainda precisa do ajuste visual
@@ -84,7 +96,7 @@ macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
   e Atalho em 32 caracteres (master, ainda não lançado)
 - [[Tags-retroativas]] — `tags` agrupado por álbum, gênero posto e
   COMMENT com endereço fixo (master, ainda não lançado)
-- [[Atalho-iOS-e-perfis]] — Atalho do iOS, fila e `--perfil`
+- [[Atalho-iOS-e-perfis]] — Atalho do iOS (só o resumo total da fila em texto puro), fila e `--perfil`
 - [[Hooks-e-eventos]] — eventos, webhook, ntfy, rescan e segredos
 - [[Orquestrador-udl]] — comando único dos programas ultra
 - [[Canary]] — vigia da API sem conta
@@ -94,8 +106,8 @@ macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
 - [[Solução-de-problemas]] — diagnóstico e falhas comuns
 - [[Cross-platform]] — Windows, macOS, Linux, iOS/a-Shell e Termux:
   pastas nativas e diferenças por sistema
-- [[Desenvolvimento]] — testes, organização do código e API v2
-  experimental
+- [[Desenvolvimento]] — testes, Ruff unificado, CI (checkout v7,
+  labels do Dependabot), organização do código e API v2 experimental
 
 Projetos relacionados:
 [qobuz-dl-ultra](https://github.com/kaduvercosa/qobuz-dl-ultra) (compartilha

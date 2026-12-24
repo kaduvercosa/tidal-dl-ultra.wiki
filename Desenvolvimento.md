@@ -57,7 +57,35 @@ depende do acesso concedido pela Tidal; não é o caminho padrão.
 python -m compileall -q tidal_dl tests
 pytest -q
 ruff check .
+ruff format --check .
 ```
+
+## CI, Ruff unificado e Dependabot (master, sem lançamento)
+
+- **Ruff num só workflow:** `.github/workflows/ruff.yml` é o único
+  arquivo do Ruff (o antigo `ruff-autofix.yml` foi removido). O job
+  `conferir` (check **Static checks**, `contents: read`) roda em
+  push/PR para `main`/`master` e no disparo manual sem corrigir:
+  `compileall`, `ruff check .` e `ruff format --check .` — formatação
+  é portão, não só lint. O job `corrigir` (`contents: write`) só roda
+  no disparo manual com `corrigir=true`: `ruff check --select I --fix`,
+  `ruff check . --fix` e `ruff format .`, valida a árvore corrigida
+  antes do commit automático e dispara a conferência do SHA novo.
+  O modelo em `docs/ci-colavel/ruff.yml` é idêntico byte a byte ao
+  ativo (como os dos 12 workflows).
+- **Actions atualizadas:** `actions/checkout@v7` em todos os
+  workflows (e `setup-python@v7`/`upload-artifact@v7` onde usados).
+- **Labels do Dependabot:** os PRs de atualização levam `dependencies`
+  + `github-actions` (Actions) ou `dependencies` + `python` (pip),
+  conforme `.github/dependabot.yml`.
+- **Isolamento do vigia de demora nos testes:** fixture autouse em
+  `tests/conftest.py` reinicia o vigia de demora antes e depois de
+  cada teste (e tira `TIDAL_DL_DEMORA`/`ULTRA_CORE_DEMORA` do ambiente
+  durante o teste), para um teste não vazar quiet/Atalho/JSON nem
+  limiar para o seguinte — sem isso o postfix `sem dados há Xs` sumia
+  de forma intermitente sob ordem aleatória. Produção intacta.
+- Estado: tudo isso está na `master`, ainda sem lançamento; o PyPI
+  segue na **0.5.11**. Ver [[Home]].
 
 O projeto é GPL-3.0-or-later e não é afiliado ao Tidal. Respeite os
 termos de serviço e as leis aplicáveis. O repositório mantém o

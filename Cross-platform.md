@@ -3,18 +3,18 @@
 O tidal-dl-ultra roda em Windows, macOS, Linux, iOS/a-Shell e
 Android/Termux, com o mesmo desenho e a mesma organização de pastas.
 A regra cross-platform mora no ultra-core (`ultra_core.plataforma`);
-o tidal pede `ultra-core>=0.9.1,<0.10` (núcleo atual no PyPI: 0.9.4) e
-usa a ponte `tidal_dl/compatibilidade/plataforma.py` quando o núcleo
-instalado ainda não traz essa API — mesma regra, sem mudar o pin.
+enquanto a versão publicada do núcleo no PyPI (0.9.4) não traz essa
+API, o tidal usa a ponte `tidal_dl/compatibilidade/plataforma.py` —
+mesma regra, origem local, sem mudar o pin
+(`ultra-core>=0.9.1,<0.10`).
 
-> Estado: publicado na **0.5.11** (2026-12-22, PyPI e release
-> `v0.5.11`) — quem instala do PyPI já recebe a fatia cross-platform.
-> macOS no CI só semanal/manual. Ver o estado master × PyPI na
-> [[Home]].
+> Estado: a versão publicada no PyPI é a **0.5.11**; a `master` tem
+> fatias posteriores ainda não lançadas (incl. o aviso de demora).
+> Ver o estado master × PyPI na [[Home]].
 
 ## Pastas nativas
 
-| Sistema | Config (`config.ini`, token, bancos, fila) | Downloads padrão |
+| Sistema | Config (`config.ini`, token, bancos) | Downloads padrão |
 |---|---|---|
 | Windows | `%APPDATA%\tidal-dl\` | `TidalDownloads` (relativo) ou `directory` |
 | macOS | `~/Library/Application Support/tidal-dl/` | idem |
@@ -22,7 +22,7 @@ instalado ainda não traz essa API — mesma regra, sem mudar o pin.
 | Termux | `~/.config/tidal-dl/` | `~/storage/shared/Download/TidalDownloads` com `termux-setup-storage`; sem ele, `~/Downloads/TidalDownloads` |
 | iOS/a-Shell | `~/Documents/tidal-dl/` | `~/Documents/TidalDownloads` |
 
-`CONFIG_DIR` e `TIDAL_DL_IOS_HOME` continuam tendo prioridade. Nas
+`CONFIG_DIR` e `TIDAL_DL_IOS_HOME` continuam tendo prioridade. A fila é única e compartilhada (udl/Qobuz/Tidal) em `<config ultra-dl>/fila` (`Documents/.ultra-dl/fila` no a-Shell, `~/.config/ultra-dl/fila` fora; `ULTRA_DL_FILA_DIR` muda para os três). Nas
 pastas configuradas, `%USERPROFILE%`, `$HOME` e `${HOME}` expandem;
 variável desconhecida fica como veio, nunca vira vazio apagando meio
 caminho. Instalação por dispositivo: [[Instalação]].
@@ -45,7 +45,10 @@ Notificação ao fim: instale o Termux:API e ligue o opt-in
 ## Windows e PowerShell
 
 - Terminal UTF-8 + VT (cores/OSC 8) ligados na partida; o CMD em
-  cp1252 não derruba o comando no primeiro acento.
+  cp1252 não derruba o comando no primeiro acento. Subprocesso com
+  saída em texto lê UTF-8 (`errors="replace"`) e o filho Python
+  recebe `PYTHONIOENCODING=utf-8`, sem mojibake em nome com
+  acento/emoji.
 - Comando em texto (hooks, exemplos) segue a regra do
   `CommandLineToArgvW`; executável `.exe`/`.bat`/`.cmd` encontrado
   no PATH (PATHEXT seguro).
@@ -72,10 +75,17 @@ Notificação ao fim: instale o Termux:API e ligue o opt-in
 
 - `--sem-videos`: só as músicas, ignora os vídeos (espelho do
   `--so-videos`; os dois juntos é erro claro).
-- `--abrir-pasta`: abre o destino ao terminar (no iOS avisa que não
-  há rota e mostra o caminho).
+- `--abrir-pasta`: abre o destino efetivo ao terminar (vídeo direto
+  abre a pasta de vídeos mesmo sem `--so-videos`; álbum misto abre
+  músicas e vídeos; `--playlist-as-albums` abre playlist e álbuns;
+  fila/retry idem, nativo ou delegado, com escopo por item: rodada
+  abre todos, flag guardada abre só o item; retry sem falhos/fila
+  vazia não abre raiz; `--tag-only` na fila abre a raiz de áudio
+  local junto com a do delegado, mesmo com `--so-videos` guardada
+  no item (tag-only só reaplica tags em música); no iOS avisa que não há rota e mostra o
+  caminho).
 - `--notificar` / `notificar = true`: notificação opt-in ao fim.
-- `config backup` / `config exportar`: config sem segredos.
+- `config backup` / `config exportar`: config sem segredos (incl. proxy/webhook/ntfy); backup sem destino grava `config.ini.backup.ini` ao lado, com sufixo sem sobrescrever.
 - `doctor --completo [--json]`: dispositivo, pastas nativas,
   terminal, fila e se a regra cross-platform já vem do núcleo ou da
   ponte local.
@@ -86,25 +96,17 @@ Notificação ao fim: instale o Termux:API e ligue o opt-in
 O workflow `tests-crossplatform.yml` (Windows + macOS arm64
 `macos-latest`, Python 3.10/3.13) está ativo em
 `.github/workflows/` desde 2026-12-21; o Linux cobre 3.10–3.15 no
-`tests.yml` (ver [[Python]]). O modelo em `docs/ci-colavel/` é
-idêntico ao ativo no conteúdo que roda; só o cabeçalho de comentário
-do modelo foi corrigido (PR #122) e falta colá-lo no workflow ativo
-para voltar a ficar byte a byte — passo manual, só comentário,
-nenhum job muda. Aparelho Windows/macOS/Termux real continua
-pendente de confirmação: o CI é runner, não aparelho.
+`tests.yml` (ver [[Python]]). Os 12 workflows ativos têm modelo
+idêntico byte a byte em `docs/ci-colavel/`, conferido por teste. O
+Ruff mora num só `ruff.yml`: em push/PR o job `conferir` (Static
+checks) roda `ruff check .` e `ruff format --check .`; no disparo
+manual com `corrigir=true`, o job `corrigir` roda
+`ruff check --select I --fix`, `ruff check . --fix` e
+`ruff format .`, valida a árvore corrigida antes de commitar e
+dispara a conferência do SHA novo, sem workflow de autofix
+separado. macOS no CI só semanal/manual. Aparelho
+Windows/macOS/Termux real continua pendente de confirmação: o CI é
+runner, não aparelho.
 
 Fonte completa no repositório:
 [docs/CROSS-PLATFORM.md](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/docs/CROSS-PLATFORM.md).
-
-## Fila única, UTF-8 e Python futuro (master, ainda não lançado)
-
-Na `master` (ainda não no PyPI), a fila é única e compartilhada
-(`<config ultra-dl>/fila`; no a-Shell, `Documents/.ultra-dl/fila`;
-`ULTRA_DL_FILA_DIR` muda para os três) — ver [[Fila-única]].
-Subprocesso com saída em texto lê UTF-8 (`errors="replace"`) e o
-filho Python recebe `PYTHONIOENCODING=utf-8`, sem mojibake em nome
-com acento/emoji no Windows cp1252. `config backup` grava
-`config.ini.backup.ini` ao lado, sem segredos (incl.
-proxy/webhook/ntfy) e sem sobrescrever. O canário de Python futuro
-(3.15t free-threaded/3.16-dev) é semanal/manual, sem declarar
-suporte novo — suporte continua 3.10–3.15, ver [[Python]].

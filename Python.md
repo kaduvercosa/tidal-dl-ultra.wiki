@@ -18,3 +18,8 @@
 - Três fatos separados: a versão mais antiga suportada (3.10), a do
   aparelho (a-Shell, 3.13) e as da matriz de CI (3.10–3.15). Os dois
   caminhos de cada trecho dependente de versão são testados.
+
+- Canário de Python futuro (master, sem lançamento):
+  `tests-python-novo.yml` roda 3.15t (free-threaded) e 3.16-dev
+  experimental só semanal/manual, sem declarar suporte novo — suporte
+  continua 3.10–3.15. Workflows usam `actions/checkout@v7`.
