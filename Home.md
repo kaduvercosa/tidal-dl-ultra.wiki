@@ -36,7 +36,7 @@ macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
   com aviso único, COMMENT destrinchado com links dentro do painel,
   qualidade real do conteúdo e Python 3.10–3.15.
 - **`master` declara 0.5.11, mas já tem código novo não lançado**
-  (conferido em 2026-12-24, head `19b31d4`; quem instala do PyPI
+  (conferido em 2026-12-24, head `2d00d49`; quem instala do PyPI
   continua na 0.5.11 acima): **fila única compartilhada**
   `udl`/Qobuz/Tidal com `tidal-dl adicionar`, `retry` baixando só o
   que faltou/falhou e Atalho em telas de até 32 caracteres
@@ -58,7 +58,11 @@ macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
   avisa); e, no CI, **Ruff unificado** num só `ruff.yml`
   (conferir/corrigir), `actions/checkout@v7`, labels do Dependabot
   (`dependencies`, `github-actions`, `python`) e isolamento do vigia
-  de demora entre testes. Não confunda
+  de demora entre testes; **faixa avulsa direta nomeada no resumo**
+  e vídeo contado uma vez como vídeo (PR #162); **vídeo direto na
+  pasta do álbum quando conhecido, senão por artista** (PR #163);
+  e pre-commit/piso do Ruff alinhados ao CI (v0.17.8, PR #164).
+  Não confunda
   "está na master" com "está no PyPI". Para usar a master, instale
   editável (ver [[Instalação]]).
 - Pendências honestas: o rótulo DESTINO ainda precisa do ajuste visual
