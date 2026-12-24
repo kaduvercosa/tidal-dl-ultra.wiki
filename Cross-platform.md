@@ -95,3 +95,16 @@ pendente de confirmação: o CI é runner, não aparelho.
 
 Fonte completa no repositório:
 [docs/CROSS-PLATFORM.md](https://github.com/kaduvercosa/tidal-dl-ultra/blob/master/docs/CROSS-PLATFORM.md).
+
+## Fila única, UTF-8 e Python futuro (master, ainda não lançado)
+
+Na `master` (ainda não no PyPI), a fila é única e compartilhada
+(`<config ultra-dl>/fila`; no a-Shell, `Documents/.ultra-dl/fila`;
+`ULTRA_DL_FILA_DIR` muda para os três) — ver [[Fila-única]].
+Subprocesso com saída em texto lê UTF-8 (`errors="replace"`) e o
+filho Python recebe `PYTHONIOENCODING=utf-8`, sem mojibake em nome
+com acento/emoji no Windows cp1252. `config backup` grava
+`config.ini.backup.ini` ao lado, sem segredos (incl.
+proxy/webhook/ntfy) e sem sobrescrever. O canário de Python futuro
+(3.15t free-threaded/3.16-dev) é semanal/manual, sem declarar
+suporte novo — suporte continua 3.10–3.15, ver [[Python]].

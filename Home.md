@@ -35,10 +35,20 @@ macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
   `organize` retroativo reorganizando os existentes), capa reutilizada
   com aviso único, COMMENT destrinchado com links dentro do painel,
   qualidade real do conteúdo e Python 3.10–3.15.
-- **`master` está na 0.5.11** (merge do PR #135), alinhada com o PyPI;
-  fatias futuras entram primeiro na master e só chegam ao PyPI na
-  próxima publicação — não confunda "está na master" com "está no
-  PyPI". Para usar a master, instale editável (ver [[Instalação]]).
+- **`master` declara 0.5.11, mas já tem código novo não lançado**
+  (conferido em 2026-12-24, head `f85ce08`; quem instala do PyPI
+  continua na 0.5.11 acima): **fila única compartilhada**
+  `udl`/Qobuz/Tidal com `tidal-dl adicionar`, `retry` baixando só o
+  que faltou/falhou e Atalho em telas de até 32 caracteres
+  ([[Fila-única]]); **login deslogado com menu servidor no navegador
+  ou QR em qualquer perfil** (`login --navegador`/`--qr`); **tags
+  retroativas agrupadas por álbum com gênero posto**
+  ([[Tags-retroativas]]); **COMMENT com categorias e endereço
+  fixo**; `organize` levando relacionados e removendo pasta vazia;
+  desempenho dos outros modos; `inspect` degradando com numpy
+  incompatível; nome do conteúdo por qualquer porta. Não confunda
+  "está na master" com "está no PyPI". Para usar a master, instale
+  editável (ver [[Instalação]]).
 - Pendências honestas: o rótulo DESTINO ainda precisa do ajuste visual
   para mostrar a pasta base; validação contra conta real e no
   iPhone/a-Shell (e em Windows/macOS/Termux reais, hoje provados nos
@@ -50,7 +60,8 @@ macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
 
 - [[Instalação]] — por dispositivo (a-Shell, Termux, Windows, macOS,
   Linux, Docker, editável), extras e atualização
-- [[Login]] — PKCE (Lossless/Hi-Res) × device (só AAC 320), token,
+- [[Login]] — PKCE (Lossless/Hi-Res) × device/QR (só AAC 320), menu
+  servidor × QR deslogado (master), token,
   assistente inicial e primeiro download
 - [[Comandos]] — todos os subcomandos, aliases, flags globais e
   específicas, códigos de saída
@@ -69,6 +80,10 @@ macOS e Linux, sem compilar nada e sem ffmpeg obrigatório.
   auxiliares
 - [[Inspect]] — painéis, COMMENT destrinchado, links segmentados
 - [[Desempenho-e-paralelismo]] — workers, pipeline, segmentos, banda
+- [[Fila-única]] — fila única `udl`/Qobuz/Tidal, `adicionar`, `retry`
+  e Atalho em 32 caracteres (master, ainda não lançado)
+- [[Tags-retroativas]] — `tags` agrupado por álbum, gênero posto e
+  COMMENT com endereço fixo (master, ainda não lançado)
 - [[Atalho-iOS-e-perfis]] — Atalho do iOS, fila e `--perfil`
 - [[Hooks-e-eventos]] — eventos, webhook, ntfy, rescan e segredos
 - [[Orquestrador-udl]] — comando único dos programas ultra

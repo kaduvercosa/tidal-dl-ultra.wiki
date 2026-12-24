@@ -12,6 +12,8 @@
 - [[Tags-e-capas]]
 - [[Inspect]]
 - [[Desempenho-e-paralelismo]]
+- [[Fila-única]]
+- [[Tags-retroativas]]
 - [[Atalho-iOS-e-perfis]]
 - [[Hooks-e-eventos]]
 - [[Orquestrador-udl]]

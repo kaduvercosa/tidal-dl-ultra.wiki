@@ -10,13 +10,14 @@ Detalhe de cada flag: `tidal-dl <comando> --help`.
 
 | Comando | O que faz |
 |---|---|
-| `login` / `login --device` | PKCE (Lossless/Hi-Res) / device (só AAC 320) — [[Login]] |
+| `login` / `login --navegador` / `login --qr` (`--device`) | deslogado: menu servidor no navegador (PKCE, Lossless/Hi-Res) × QR/dispositivo (só AAC 320), em qualquer perfil (master, não lançado; na 0.5.11, `login` = PKCE colando a URL) — [[Login]] |
 | `logout` / `user` | apaga o token local / conta, país, plano, qualidade máxima (`--json`) |
 | `dl URL...` | faixa, álbum, playlist (+`.m3u8`), artista/discografia (`--eps`), vídeo; aceita arquivo `lista.txt` (uma URL por linha) e `@fila` |
 | `search [termo]` | busca paginada (`-t album\|track\|artist\|playlist`, `-l N` até 500); sem termo abre o interativo |
 | `interactive` (aliases `i`, `fun`) | seletor interativo completo (tabela/cartões, espaço marca, `c` compacto, `o` ordena, `n` nova pesquisa) |
 | `lucky -t album -n 3 termo` | baixa direto os primeiros resultados (`-n` 1–100) |
-| `retry [PASTA]` | repete só as faixas pendentes das pastas `[INCOMPLETE]` (qualidade/opções do config) |
+| `retry [PASTA]` | sem pasta: baixa de novo só o que faltou/falhou da fila única (master, não lançado; `--simular`, `retry N`); com pasta: repete só as faixas pendentes das pastas `[INCOMPLETE]` — [[Fila-única]] |
+| `adicionar LINK...` (`add`) | atalho exato de `fila adicionar` na fila única compartilhada, confirma com o nome (master, não lançado) — [[Fila-única]] |
 | `sync-favorites` | diff de favoritos × catálogo; `--download-new`, `--download-missing --limit N -y`, `--every 60` (contínuo/NAS) |
 
 Qualidades do download (`-q`): `0` AAC 96 · `1` AAC 320 · `2` FLAC
@@ -59,7 +60,7 @@ playlists/favoritos — o destino é sempre a pasta local `Playlist/<nome>`.
 | `duplicates [PASTA]` | repetidas (`--por-isrc`, `--mover`/`--desfazer`, `--versoes`, `--historico`); nunca apaga |
 | `--find-duplicates [PASTA]` | idem por fingerprint Chromaprint (extra `duplicates` + `fpcalc`; sem eles degrada com aviso) |
 | `lyrics [DIR]` | letras retroativas sem baixar o áudio (`--dry-run`, `--resume`, `--undo`, `--force`, `--refazer-pausas`) |
-| `tags [DIR]` | tags/capas retroativas (`--tags-only`, `--covers-only`, `--multi-tags`, `--calcular-replaygain`, `--offline`, `--dry-run`, `--undo`); respeita `multi_value_tags`, nunca apaga valor com vazio |
+| `tags [DIR]` | tags/capas retroativas (`--tags-only`, `--covers-only`, `--multi-tags`, `--calcular-replaygain`, `--offline`, `--dry-run`, `--undo`); na master, agrupado por álbum com gênero posto e COMMENT com endereço fixo — [[Tags-retroativas]]; nunca apaga valor com vazio |
 | `inspect [ARQUIVO_OU_PASTA]` | inspetor completo — [[Inspect]] |
 | `stats` | estatísticas do que você baixou (`--artistas`, `--json`) |
 | `artists` (alias `artist-review`) | artistas seguidos e lançamentos pendentes (`--modo sorteio`, checklist) |
@@ -73,7 +74,7 @@ playlists/favoritos — o destino é sempre a pasta local `Playlist/<nome>`.
 | `config` / `config show` (alias `cfg`, atalho `-sc`) | mostra a configuração em painel (`--json` redige segredos) |
 | `config path` / `config get CHAVE` / `config set CHAVE VALOR` | caminho do `config.ini` / lê / grava validando (painel `OPÇÃO ALTERADA`) |
 | `config completar` / `config preferencias` / `config reset` (`-r`) / `config perfis` | completa chaves que faltam / menu guiado / assistente de novo / perfis de conta |
-| `fila adicionar\|listar\|nome\|repetir\|limpar\|baixar` | fila de links do Atalho do iOS — [[Atalho-iOS-e-perfis]] |
+| `fila adicionar\|listar\|nome\|repetir\|retry\|limpar\|remover\|baixar` | fila única compartilhada `udl`/Qobuz/Tidal (master, não lançado) — [[Fila-única]]; na 0.5.11, fila por programa/perfil — [[Atalho-iOS-e-perfis]] |
 | `doctor [--json] [--completo]` | diagnóstico do ambiente/config/login (somente leitura, sem segredos); `--completo` soma dispositivo, pastas nativas, terminal e fila |
 | `config backup` / `config exportar` | cópia/exportação do config sem segredos (nunca sobrescreve) |
 | `completion bash\|zsh\|fish\|powershell` | script de autocompletar do shell |

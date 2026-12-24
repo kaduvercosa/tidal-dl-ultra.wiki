@@ -18,13 +18,23 @@ O relatório sai em painéis, todos na mesma largura:
   qualquer pedaço abre o endereço completo. Vale também para a URL de
   login e para o link do `inspect --abrir`.
 - **OUTRAS TAGS** — tudo o que não entrou nos grupos acima.
-- **COMMENT** — o comentário técnico destrinchado em painel próprio: cada
-  parte (`Fonte:`, `Qualidade:`, `Hi-res:`, `Duração:`, `Tipo:`,
-  `Lançamento:`, `Trk ID:`, capa, letra) na sua linha, rótulo em
-  `accent_color` e valor na cor padrão; os links (`Faixa Tidal:`,
-  `Faixa Apple Music:`...) em linhas próprias, clicáveis como no painel
-  LINKS. COMMENT antigo colapsado numa linha só também é destrinchado
-  pelos rótulos conhecidos.
+- **COMMENT** — o comentário técnico destrinchado em painel próprio,
+  agrupado por categoria do endereço fixo (`01 ORIGEM`, `02 QUALIDADE`,
+  `03 FAIXA`, `04 LINKS DO SERVIÇO`, `05 LINKS EXTERNOS`, `06 CAPA`,
+  `07 LETRA`, `08 NOTAS`; cabeçalho só no painel, nunca gravado na
+  tag), na ordem dos slots mesmo se o arquivo gravou fora de ordem
+  (inspect não grava nada): cada parte (`Fonte:`, `Qualidade:`,
+  `Hi-res:`, `Duração:`, `Tipo:`, `Lançamento:`, `Trk ID:`, capa,
+  letra) na sua linha, rótulo em `accent_color` e valor na cor padrão
+  alinhado na coluna fixa do maior rótulo canônico (sem `Máx. no
+  Tidal:`, a coluna não anda; slot vazio colapsa); nota sua fecha em
+  `08 NOTAS`. Os links (`Faixa Tidal:`, `Faixa Apple Music:`...) em
+  linhas próprias, clicáveis como no painel LINKS. COMMENT antigo
+  colapsado numa linha só também é destrinchado
+  pelos rótulos conhecidos — inclusive o legado de MP3, com as partes
+  juntadas por ` | ` em vez de quebra de linha (e a linha da letra
+  depois dos links): cada parte sai na sua linha e o link continua um
+  só, clicável, mesmo na tela estreita do a-Shell no iPhone/iPad.
 - **CAPAS EMBUTIDAS**, **LETRAS**, **DIAGNÓSTICO** e **SENTINELA DA
   PASTA**.
 
@@ -35,8 +45,11 @@ quebra, copiar a versão segmentada pegaria só um pedaço).
 
 > Estado: COMMENT destrinchado e links segmentados foram publicados na
 > **0.5.9** (2026-12-21; PR #111) e o COMMENT legado de MP3
-> destrinchado (PR #119) entrou na **0.5.11** publicada. A confirmação
-> do toque em cada segmento no iPhone/a-Shell real continua pendente.
+> destrinchado (PR #119) entrou na **0.5.11** publicada. O agrupamento
+> por categoria com coluna fixa (desenho aprovado em 2026-12-23), a
+> degradação do numpy incompatível e o desempenho de um parse por
+> arquivo estão na `master`, ainda sem publicação. A confirmação do
+> toque em cada segmento no iPhone/a-Shell real continua pendente.
 
 ## Opções
 
@@ -49,9 +62,14 @@ quebra, copiar a versão segmentada pegaria só um pedaço).
   (integridade) e mede volume/pico com o ffmpeg, quando disponível.
 - `inspect ARQUIVO --sem-espectro` — pula a análise espectral (extra
   `analyze`/numpy; sem ele, o relatório sai sem o veredito de
-  autenticidade, com aviso).
+  autenticidade, com aviso). Se o numpy/ffmpeg estiver presente mas
+  falhar no cálculo (ex.: no a-Shell), a análise opcional degrada do
+  mesmo jeito — motivo no painel/JSON (`disponivel=false`/`ok=null`),
+  sem derrubar o relatório nem marcar o áudio como corrompido.
 - `inspect ARQUIVO --comparar` — compara com o Tidal (com login) e simula
   o comando `tags` numa cópia; nada é gravado.
 - `inspect ARQUIVO --abrir DESTINO` — abre o link gravado no arquivo
   (`tidal`, `album`, `artista`, `qobuz`, `apple`, `apple-album`); se não
   conseguir abrir, mostra o link no painel LINKS para tocar/copiar.
+
+> Desempenho (2026-12-23, sem lançamento): leitura em sessão única (um parse por arquivo), progresso append-only com resume após crash e varreduras em lote/inventário único — mesmo comportamento e mesma saída, menos releituras em bibliotecas grandes.

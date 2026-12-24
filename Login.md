@@ -1,12 +1,37 @@
 # Login — PKCE × device
 
 ```sh
-tidal-dl login            # PKCE: Lossless / Hi-Res (recomendado)
+tidal-dl login            # deslogado: menu 1) navegador/servidor local 2) QR/dispositivo (master)
+tidal-dl login --navegador # PKCE pelo navegador: Lossless / Hi-Res (recomendado; master)
+tidal-dl login --qr       # QR/código de dispositivo: só AAC 320 kbps (alias de --device; master)
 tidal-dl login --device   # código de dispositivo: só AAC 320 kbps
 tidal-dl user             # conta, país, plano e qualidade máxima (--json p/ scripts, sem credencial)
 tidal-dl logout           # apaga o token salvo neste aparelho
 ```
 
+> **Estado:** o menu abaixo é da `master`, ainda não lançado. Quem
+> instala do PyPI recebe a **0.5.11**: `tidal-dl login` é o PKCE
+> colando a URL final e `login --device` é o código de dispositivo
+> (com QR em tela larga). O menu servidor × QR só chega na próxima
+> versão publicada.
+
+- **Menu deslogado, em qualquer perfil (master):** `tidal-dl login`
+  sem sessão mostra o mesmo menu no perfil padrão, nomeado ou novo —
+  1) navegador com servidor local só em `127.0.0.1:11112`
+  (Lossless/Hi-Res conforme o plano) ou 2) QR code/código de
+  dispositivo (AAC 320) — com cabeçalho `Perfil:`/`Conta:`; a etapa
+  de login do assistente usa o mesmo menu + pular. Flags diretas
+  `--navegador` e `--qr` (alias de `--device`, mutuamente
+  exclusivas) vão ao método sem o assistente interceptar, inclusive
+  em perfil novo; já logado sem flag pergunta manter/trocar. Com
+  redirect loopback registrado o servidor captura o retorno sozinho;
+  no cliente embutido, sem prometer automático, abre página local
+  com botão de autorizar e campo para colar a URL final na mesma
+  sessão PKCE (nunca cole essa URL em chat); porta ocupada/navegador
+  que não abre/timeout caem para a colagem no terminal sem
+  recomeçar. Falha/Ctrl+C volta ao menu do mesmo perfil; perfil novo
+  que só logou retoma o assistente da etapa 3 sem repetir o login.
+  Validação em conta real/iPhone/a-Shell pendente.
 - **PKCE é o caminho do Lossless/Hi-Res.** Por padrão mantém o fluxo
   legado e pede para colar a URL final do navegador no terminal (o
   programa extrai o código localmente — nunca cole essa URL em chat nem
@@ -53,7 +78,7 @@ tidal-dl logout           # apaga o token salvo neste aparelho
 
 ## Várias contas
 
-`--perfil NOME` separa `config.ini`, token, bancos e fila por conta —
+`--perfil NOME` separa `config.ini`, token e bancos por conta (a fila, na master, é única e o perfil vai gravado no item — [[Fila-única]]) —
 ver [[Atalho-iOS-e-perfis]]. Na primeira vez que um perfil novo baixa, o
 assistente roda só para ele; depois, `tidal-dl --perfil NOME login`.
 

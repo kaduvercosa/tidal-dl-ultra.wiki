@@ -90,3 +90,15 @@ catálogo são arquivos privados: cópia no iCloud os colocaria sob as
 políticas de sincronização do Apple ID. Prefira backup seguro e não
 compartilhe `credentials.json`; o projeto não oferece backup automático
 dos dados ([[Sincronização-e-backups]]).
+
+## Fila única e 32 caracteres (master, ainda não lançado)
+
+Na `master` (ainda não no PyPI; a 0.5.11 tem fila por
+programa/perfil), a fila é **única e compartilhada** entre `udl`,
+Qobuz e Tidal: qualquer porta aceita link dos dois serviços,
+`tidal-dl adicionar` confirma com o nome do conteúdo, `retry` baixa
+só o que faltou/falhou, o resultado volta só em texto puro e o
+banner cabe em telas de até **32 caracteres** (rotação de 2,5 s,
+progresso como tela principal, parcial como estado próprio com nome
+e motivo). Perfil não cria fila separada: vai gravado no item.
+Detalhes em [[Fila-única]].

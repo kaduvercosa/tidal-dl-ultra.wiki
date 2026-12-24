@@ -112,3 +112,12 @@ músicas; player sem suporte ignora o arquivo. Playlist comum (pasta
 única) não grava, para o `canvas.mp4` de álbuns diferentes não colidir
 no mesmo nome. Pendência honesta: ainda sem validação em álbum real
 com `videoCover` no iPhone/a-Shell.
+
+## Retroativo agrupado e gênero posto (master, ainda não lançado)
+
+Na `master` (ainda não no PyPI), o `tags` retroativo agrupa a
+exibição por álbum, põe o gênero de verdade (cadeia faixa Tidal →
+álbum Tidal → Apple, respeitando `multi_tags`, vazio nunca apaga) e
+o COMMENT ganha categorias com endereço fixo (01–08, nota na 08),
+com o retroativo forçando a ordem canônica mesmo só reordenando.
+Detalhes em [[Tags-retroativas]].
