@@ -43,8 +43,7 @@ Atalho, cada URL do painel LINKS sai **inteira numa linha só, fora do
 retângulo**, pronta para copiar (sem clique OSC 8 para compensar a
 quebra, copiar a versão segmentada pegaria só um pedaço).
 
-> Estado: a versão publicada no PyPI é a **0.5.11**; a `master` tem
-> fatias posteriores ainda não lançadas (COMMENT legado de MP3
+> Estado: versão atual **0.6.1** (2026-12-25, publicada no PyPI sobre `ultra-core>=0.10.6,<0.11`) (COMMENT legado de MP3
 > destrinchado, agrupamento por categoria com coluna fixa e o aviso
 > de demora — no `inspect`, leitura/decodificação longa avisa o motivo
 > em vez de ficar muda). A confirmação do toque em cada segmento no
@@ -59,6 +58,7 @@ quebra, copiar a versão segmentada pegaria só um pedaço).
 - `inspect ... --json` — relatório em JSON, para scripts.
 - `inspect ... --completo` — também decodifica o áudio inteiro
   (integridade) e mede volume/pico com o ffmpeg, quando disponível.
+- `inspect ... --ffmpeg-location PASTA_OU_ARQUIVO` — onde está o ffmpeg (ou `ffmpeg_location` no config); sem ele vale o PATH/`$APPDIR/bin`. Build sem o filtro `ebur128`/muxer `null` (ou só com `ffmpeg.wasm` no a-Shell, que o Python não executa) degrada como indisponível com o motivo (`ok=null`), nunca como áudio corrompido. (master, ainda não lançado no PyPI 0.5.11)
 - `inspect ARQUIVO --sem-espectro` — pula a análise espectral (extra
   `analyze`/numpy; sem ele, o relatório sai sem o veredito de
   autenticidade, com aviso). Se o numpy/ffmpeg estiver presente mas
@@ -71,4 +71,4 @@ quebra, copiar a versão segmentada pegaria só um pedaço).
   (`tidal`, `album`, `artista`, `qobuz`, `apple`, `apple-album`); se não
   conseguir abrir, mostra o link no painel LINKS para tocar/copiar.
 
-> Desempenho (2026-12-23, sem lançamento): leitura em sessão única (um parse por arquivo), progresso append-only com resume após crash e varreduras em lote/inventário único — mesmo comportamento e mesma saída, menos releituras em bibliotecas grandes.
+> Desempenho (2026-12-23, na 0.6.0): leitura em sessão única (um parse por arquivo), progresso append-only com resume após crash e varreduras em lote/inventário único — mesmo comportamento e mesma saída, menos releituras em bibliotecas grandes.

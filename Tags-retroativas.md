@@ -57,7 +57,10 @@ fora de ordem, sem nenhum valor novo, regrava canônico (duplicata de
 slot fica a primeira, texto legado preservado) e a segunda execução,
 já canônica, não muda nada — vale também offline/sem ID.
 `--covers-only` não regrava metadado nem só para reordenar: só troca
-capa/links Apple nos slots 05/06 quando há valor novo.
+capa/links Apple nos slots 05/06 quando há valor novo. No diff, só os
+slots do COMMENT que alteraram aparecem, agrupados por categoria;
+reordenação pura mostra uma linha explicativa e link vai inteiro,
+clicável como um só, em terminal estreito ou largo.
 
 ## Modos e salvaguardas
 
@@ -73,10 +76,12 @@ capa/links Apple nos slots 05/06 quando há valor novo.
   regravado ("já normalizado").
 
 > Estado: agrupamento por álbum, gênero posto e COMMENT com endereço
-> fixo entraram depois da **0.5.11** (desenhos aprovados em
-> 2026-12-23), sem lançamento nesta
-> fatia; validação em conta real e no iPhone/a-Shell pendente. Esta
+> fixo entraram na **0.6.0** (desenhos aprovados em 2026-12-23); o
+> diff do COMMENT só com slots alterados entra na **0.6.1** publicada no PyPI;
+> validação em conta real e no iPhone/a-Shell pendente. Esta
 > página é a fonte em `docs/wiki/`; a publicação na wiki segue o fluxo
 > próprio (branch de staging + workflow), não automática.
 
-> Desempenho (2026-12-23, sem lançamento): leitura em sessão única (um parse por arquivo), progresso append-only com resume após crash e varreduras em lote/inventário único — mesmo comportamento e mesma saída, menos releituras em bibliotecas grandes.
+> Desempenho (2026-12-23, na 0.6.0): leitura em sessão única (um parse por arquivo), progresso append-only com resume após crash e varreduras em lote/inventário único — mesmo comportamento e mesma saída, menos releituras em bibliotecas grandes.
+
+> Letras na 0.6.1 publicada no PyPI: `lyrics_format` (`lrc|ttml|ambos`) × `lyrics_location` (`embutida|arquivo|ambos`), padrão `lrc + embutida`; o `tags` acrescenta só os derivados que faltam (campo `LYRICS-<LANG>`, `LYRICS_TTML`, `.lrc`/`.ttml`) sem apagar valor existente, com dry-run e undo cobrindo sidecars. TTML é opcional e não desloca a principal LRC intercalada.

@@ -43,7 +43,7 @@ Ao lado ficam `credentials.json` (token `0600`), `library.db`,
 | `remux` | `auto` | `auto`/`python`/`ffmpeg`/`none` (fMP4→FLAC, TS→MP4) |
 | `embed_art` / `save_cover_file` / `embedded_art_size` / `saved_art_size` | — | capa embutida, `cover.jpg` solto, tamanhos (`org` = maior) |
 | `og_cover` | `true` | capa Apple HQ com prova de identidade (UPC/ISRC...); senão capa do Tidal |
-| `lyrics` / `embed_lyrics` / `save_lrc` / `lyrics_fallback` / `only_synced_lyrics` | ligado/ligado/ligado/`true`/`false` | letras, embutir, `.lrc`, cascata de fontes, só sincronizada |
+| `lyrics` / `lyrics_format` / `lyrics_location` / `lyrics_fallback` / `only_synced_lyrics` | ligado/`lrc`/`embutida`/`true`/`false` | letras, formato `lrc\|ttml\|ambos`, local `embutida\|arquivo\|ambos`, cascata, só sincronizada (legados `embed_lyrics`/`save_lrc`/`lyrics_ttml` migram) |
 | `lyrics_providers` / `lyrics_word_sync` / `lyrics_translation_lang` | — | provedores, sincronia por palavra, tradução |
 | `no_credits` / `no_m3u` | `false` | sem Tracklist/créditos / sem `.m3u8` de playlist |
 | `multi_value_tags` | `false` | dividir tags multi-valor (`ARTIST`, gêneros...) |

@@ -1,16 +1,20 @@
-# Cross-platform — Windows, macOS, Linux, iOS/a-Shell e Termux
+# Cross-platform
+
+> Fonte da página [[Cross-platform]] da wiki do GitHub: a versão
+> adaptada mora em `wiki-temp/Cross-platform.md` na branch
+> `wiki-publicacao-temp` (publicação pelo workflow, quando o dono
+> rodar). Conteúdo espelha `docs/CROSS-PLATFORM.md` do repositório;
+> ao mudar um, atualize o outro.
 
 O tidal-dl-ultra roda em Windows, macOS, Linux, iOS/a-Shell e
 Android/Termux, com o mesmo desenho e a mesma organização de pastas.
-A regra cross-platform mora no ultra-core (`ultra_core.plataforma`);
-enquanto a versão publicada do núcleo no PyPI (0.9.4) não traz essa
-API, o tidal usa a ponte `tidal_dl/compatibilidade/plataforma.py` —
-mesma regra, origem local, sem mudar o pin
-(`ultra-core>=0.9.1,<0.10`).
+A regra cross-platform mora no ultra-core (`ultra_core.plataforma`,
+publicado desde a 0.9.3; pin atual `ultra-core>=0.10.6,<0.11`). A
+ponte `tidal_dl/compatibilidade/plataforma.py` delega ao núcleo e só
+mantém reserva local p/ núcleo anterior e exceções deliberadas.
 
-> Estado: a versão publicada no PyPI é a **0.5.11**; a `master` tem
-> fatias posteriores ainda não lançadas (incl. o aviso de demora).
-> Ver o estado master × PyPI na [[Home]].
+> Estado: versão atual **0.6.1** (2026-12-25, publicada no PyPI sobre `ultra-core>=0.10.6,<0.11`), incl. o aviso de
+> demora. Ver o estado master × PyPI na [[Home]].
 
 ## Pastas nativas
 
@@ -52,6 +56,7 @@ Notificação ao fim: instale o Termux:API e ligue o opt-in
 - Comando em texto (hooks, exemplos) segue a regra do
   `CommandLineToArgvW`; executável `.exe`/`.bat`/`.cmd` encontrado
   no PATH (PATHEXT seguro).
+- ffmpeg (opcional; remux Python puro é o caminho principal): `--ffmpeg-location PASTA_OU_ARQUIVO`/`ffmpeg_location` no config/`TIDAL_DL_FFMPEG_LOCATION` apontam a pasta ou o arquivo do binário (expansão de `~`/`%VAR%`/`$VAR`, `ffprobe` ao lado/PATH/`$APPDIR/bin`; explícito inválido é indisponível com motivo, sem cair p/ outro). Sem explícito: PATH sem entrada vazia/relativa (binário plantado na pasta atual nunca roda) e depois `$APPDIR/bin`; PATHEXT seguro no Windows (`.exe` preferido, `.bat`/`.cmd` via `cmd.exe`, `.ps1` nunca). Sonda de versão/features com cache: feature ausente na build é "indisponível" com motivo, nunca "áudio corrompido"; `-nostdin`, stderr com teto, verify com `-xerror` e cancelamento/timeout matando o filho. No a-Shell, `~/Documents/bin/ffmpeg.wasm` tem prioridade no terminal, mas o Python não executa `.wasm`: com o nativo do app ele é o usado (com aviso); só com o wasm o recurso degrada com esse motivo. `doctor` mostra caminho/origem/versão/features/ffprobe/wasm. (master, ainda não lançado no PyPI 0.5.11)
 - Autocompletar: `tidal-dl completion powershell >> $PROFILE` e
   reabra o terminal.
 - Hooks: `tidal-dl hooks exemplos` traz PowerShell, CMD, bash/zsh e
@@ -76,7 +81,8 @@ Notificação ao fim: instale o Termux:API e ligue o opt-in
 - `--sem-videos`: só as músicas, ignora os vídeos (espelho do
   `--so-videos`; os dois juntos é erro claro).
 - `--abrir-pasta`: abre o destino efetivo ao terminar (vídeo direto
-  abre a pasta de vídeos mesmo sem `--so-videos`; álbum misto abre
+  abre a pasta organizada dele — `Albums/...` com álbum conhecido,
+  senão `Artists/<artista principal>/` — mesmo sem `--so-videos`; álbum misto abre
   músicas e vídeos; `--playlist-as-albums` abre playlist e álbuns;
   fila/retry idem, nativo ou delegado, com escopo por item: rodada
   abre todos, flag guardada abre só o item; retry sem falhos/fila
@@ -104,7 +110,10 @@ manual com `corrigir=true`, o job `corrigir` roda
 `ruff check --select I --fix`, `ruff check . --fix` e
 `ruff format .`, valida a árvore corrigida antes de commitar e
 dispara a conferência do SHA novo, sem workflow de autofix
-separado. macOS no CI só semanal/manual. Aparelho
+separado. Localmente, `.pre-commit-config.yaml` traz os hooks
+`ruff-check --fix` + `ruff-format` na rev `v0.17.8`, alinhada ao
+piso `ruff>=0.17.8` do extra `dev-full`/README (o CI instala o
+Ruff mais recente, sem pin). Aparelho
 Windows/macOS/Termux real continua pendente de confirmação: o CI é
 runner, não aparelho.
 

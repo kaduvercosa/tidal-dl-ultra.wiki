@@ -1,9 +1,13 @@
 # Fila única compartilhada
 
-> **Estado: `master`, ainda não lançado** (conferido em 2026-12-24,
-> head `19b31d4`). Quem instala do PyPI recebe a **0.5.11**, com a fila
-> anterior por programa/perfil; a fila única abaixo só chega na próxima
-> versão publicada.
+> Fonte da página [[Fila-única]] da wiki do GitHub. Conteúdo espelha
+> `docs/IOS_ATALHO.md` do repositório; ao mudar um, atualize o outro.
+>
+> Estado: versão atual **0.6.1** (2026-12-25, publicada no PyPI sobre `ultra-core>=0.10.6,<0.11`), incl. o anel do Atalho cumulativo na rodada (não zera entre links da fila/retry/delegado), o progresso escalonado nome+etapa (`[01/10] Nome - Download/Capa/Letra/<Provedor> - sincronizada|não sincronizada/Sem letra/Tradução/Tags/Pronta`, ≤32, provedor real + sincronia numa tela só e etapa inteira (nome/cabeça/prefixo sacrificados antes da etapa), paralelo com buffer ordenado por item sem intercalar (etapas completas de uma faixa/vídeo antes das do próximo, na ordem total do álbum/fila, 1 s/tela), álbum misto com numeração geral `[26/27]` no mesmo denominador do anel, nenhuma etapa descartada e Pronta/Falha na ordem do item), heartbeat só no Atalho e o resumo do Atalho
+> sempre com `Artista — Título`, mesmo com nome longo/já existia, e Vídeo direto aparece uma vez só no resumo, contando como vídeo (`Concluído · 1 vídeo`, `1 novo`, `[ VÍDEO ] Teyana Taylor — Request`), nunca `2 faixas · 2 novas` repetido: a correlação dos eventos é por identidade (tipo+ID), então pasta renomeada pela qualidade real, arquivo de vídeo com/sem `.mp4` e vídeo de álbum/playlist em outra raiz não duplicam nome nem contagem, e faixa e vídeo de mesmo ID não se misturam. Vídeo direto também não fica solto na raiz de vídeos: vai p/ `Albums/...` com álbum conhecido, senão `Artists/<artista principal>/` (direto, fila, retry e delegado), e o `organize` move os antigos conhecidos. Item Qobuz delegado preserva o `-d` explícito da rodada; sem ele, usa a pasta do config do Tidal. 
+> o aviso de demora:
+> espera longa da fila/retry avisa o motivo, e no Atalho a tela de
+> espera segue texto puro de até 32 caracteres).
 
 Uma fila só para `udl`, Qobuz e Tidal. Adicionar, listar, repetir,
 retry, limpar, remover e baixar enxergam exatamente os mesmos itens, não
@@ -69,7 +73,11 @@ tidal-dl fila baixar             # idem qobuz-dl / udl fila baixar
   Command avisa), em texto puro, com o
   programa em cada bloco (`[ TIDAL · ÁLBUM ]`, `[ QOBUZ · PLAYLIST ]`),
   parcial como `⚠ Parcial · 12/13 faixas` indicando `tidal-dl retry`
-  para baixar só o que faltou (as prontas são puladas); anel por link.
+  para baixar só o que faltou (as prontas são puladas); anel cumulativo na rodada inteira (não zera entre links).
+  Cada item mostra `Artista — Título` (faixa/álbum/playlist/mix/vídeo; mix só o título, sem artista inventado,
+  sucesso/parcial/falha/já existia, nativo ou delegado); nome longo
+  divide o orçamento entre artista e título com corte no meio das
+  duas partes, nunca só o artista.
 - **Nome por qualquer porta:** adicionar/listar/nome/remover,
   `retry --simular` e banner/resumo mostram `Artista — Título`, não
   só o ID, mesmo com o cache vazio e link sem trecho legível: o
@@ -83,7 +91,9 @@ tidal-dl fila baixar             # idem qobuz-dl / udl fila baixar
   login/rede/dono, tipo+id com `Sem o nome: <motivo curto>` em texto
   puro, sem travar nem inventar. `ULTRA_DL_FILA_REDE=0` desliga.
   A consulta usa o perfil gravado no item, o slug é de cada variante
-  do link e o `retry --simular` nunca renova/grava credencial.
+  do link e o `retry --simular` nunca renova/grava credencial. Nome
+  muito longo não perde o título no cache/item/resumo (orçamento
+  dividido entre artista e título).
 - **Retry:** só os falhos, ordem original, um por vez, dono/perfil do
   item; pendentes intocados, completou sai, faltou continua falho com
   falta/motivo e tentativas+1, uma passada por comando. Banner
